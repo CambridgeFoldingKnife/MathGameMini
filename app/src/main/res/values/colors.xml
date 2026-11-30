@@ -20,6 +20,13 @@
 
     <color name="giveup_level">#ff828C96</color>
 
+    <!--顶部的彩进度条-->
+    <color name="progress_gray">#E0E4EB</color>
+    <color name="progress_gray2">#ffA9B2BB</color>
+    <color name="progress_green">#4ED27C</color>
+    <color name="progress_orange">#ff7B41</color>
+    <color name="progress_yellow">#ffCD41</color>
+
 
 
 </resources>

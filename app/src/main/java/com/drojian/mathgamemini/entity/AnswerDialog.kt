@@ -1,15 +1,23 @@
-package com.drojian.mathgamemini
+package com.drojian.mathgamemini.entity
 import android.app.Activity
+import android.app.Dialog
+import android.content.Context
 import android.graphics.Color
-import android.text.Spannable
+import android.graphics.drawable.ColorDrawable
+import android.text.Editable
 import android.text.SpannableString
 import android.text.Spanned
+import android.text.TextWatcher
 import android.text.style.ImageSpan
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
+import android.view.Window
+import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import com.drojian.mathgamemini.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
@@ -180,7 +188,7 @@ fun showNoHeart(onReview:() -> Unit,onClose:()-> Unit){
 }
 
 
-//处理文字中的爱心图片 加载那个文本框中
+//处理弹窗中 文字中的爱心图片 加载那个文本框中
 private fun getNoHeartTitle(): CharSequence {
     val text = "你没有[heart]了"
     val showText = SpannableString(text)
@@ -209,7 +217,7 @@ private fun getNoHeartTitle(): CharSequence {
 }
 
 /*
-* =========放弃本关卡的弹窗===========
+* =========放弃本关卡点击左上角叉 时候的弹窗===========
 * */
 fun showQuit(onGiveUp:()-> Unit,onContinue: () -> Unit,onFeedBack:()-> Unit){
     val dialog = BottomSheetDialog(activity)
@@ -238,7 +246,7 @@ fun showQuit(onGiveUp:()-> Unit,onContinue: () -> Unit,onFeedBack:()-> Unit){
         dialog.dismiss()
         onFeedBack()
     }
-    //todo：？？？？？
+    //todo：？？？？？理解该函数
     dialog.setOnShowListener {
         val bottomSheet = dialog.findViewById<View>(
             com.google.android.material.R.id.design_bottom_sheet
@@ -262,6 +270,152 @@ fun showQuit(onGiveUp:()-> Unit,onContinue: () -> Unit,onFeedBack:()-> Unit){
     dialog.show()
 
 }
+
+    /*========反馈时候的编辑弹窗
+    * */
+
+    fun showFeedback(onSubmit: (String)-> Unit){
+        val dialog = Dialog(activity)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setContentView(R.layout.dialog_feedback)
+
+        val window = dialog.window
+        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window?.setDimAmount(0.35f)
+
+        val screenWidth = activity.resources.displayMetrics.widthPixels
+        window?.setLayout(
+            (screenWidth*0.82f).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+
+//        dialog.setCancelable(true)
+//        dialog.setCanceledOnTouchOutside(true)
+
+        val input = dialog.findViewById<EditText>(R.id.et_feedback)
+        val cancel = dialog.findViewById<TextView>(R.id.btn_feedback_cancel)
+        val submit = dialog.findViewById<TextView>(R.id.btn_feedback_submit)
+
+        submit?.isEnabled =false
+        submit?.alpha = 0.5f
+
+        input?.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(
+                s: CharSequence?,
+                start: Int,
+                count: Int,
+                after: Int
+            ) {
+            }
+
+            override fun onTextChanged(
+                s: CharSequence?,
+                start: Int,
+                before: Int,
+                count: Int
+            ) {
+            }
+
+            override fun afterTextChanged(s: Editable?) {
+                val hasText = !s.isNullOrBlank()
+
+                submit?.isEnabled = hasText
+                submit?.alpha = if (hasText) 1f else 0.5f
+            }
+        })
+
+        cancel?.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        submit?.setOnClickListener {
+            val feedbackText = input?.text?.toString()?.trim().orEmpty()
+
+            if (feedbackText.isEmpty()){
+                return@setOnClickListener
+            }
+            dialog.dismiss()
+            onSubmit(feedbackText)
+        }
+
+        input?.requestFocus()
+        window?.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+             or
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        )
+
+        dialog.show()
+
+        input?.post {
+            input.requestFocus()
+
+            val imm = activity.getSystemService(Context.INPUT_METHOD_SERVICE)
+                      as InputMethodManager
+            imm.showSoftInput(input, InputMethodManager.SHOW_IMPLICIT)
+        }
+
+
+    }
+
+    // ==========为什么放弃弹窗
+    fun showWhyQuit(onReason: (String) -> Unit, onFeedback: () -> Unit) {
+        val dialog = BottomSheetDialog(activity)
+        dialog.setContentView(R.layout.dialog_why_quit)
+
+        dialog.window?.setDimAmount(0.35f)
+
+/*        dialog.setCancelable(true)
+        dialog.setCanceledOnTouchOutside(true)*/
+
+        val hard = dialog.findViewById<TextView>(R.id.tv_why_difficuty)
+        val easy = dialog.findViewById<TextView>(R.id.tv_why_jiandan)
+        val later = dialog.findViewById<TextView>(R.id.tv_why_witedo)
+        val feedback = dialog.findViewById<TextView>(R.id.tv_why_feedback)
+
+        hard?.setOnClickListener {
+            dialog.dismiss()
+            onReason("太难了")
+        }
+
+        easy?.setOnClickListener {
+            dialog.dismiss()
+            onReason("太简单了")
+        }
+
+        later?.setOnClickListener {
+            dialog.dismiss()
+            onReason("稍后再做")
+        }
+
+        feedback?.setOnClickListener {
+            dialog.dismiss()
+            onFeedback()
+        }
+
+        dialog.setOnShowListener {
+            val bottomSheet = dialog.findViewById<View>(
+                com.google.android.material.R.id.design_bottom_sheet
+            )
+            bottomSheet?.let { sheet ->
+                sheet.setBackgroundColor(Color.TRANSPARENT)
+                sheet.layoutParams = sheet.layoutParams.apply {
+                    height = ViewGroup.LayoutParams.WRAP_CONTENT
+                }
+                val behavior = BottomSheetBehavior.from(sheet)
+                behavior.skipCollapsed = true
+                behavior.state = BottomSheetBehavior.STATE_EXPANDED
+                behavior.isHideable = false
+            }
+        }
+
+        dialog.show()
+    }
+
+
+
+
+
 
 
 }

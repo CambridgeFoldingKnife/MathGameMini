@@ -17,14 +17,29 @@
     <string name="tab_setting_todo">设置页下一版再做</string>
 
 
-<!--    关卡名字-->
+<!--   ============== 关卡名字=====================-->
+    <string name="level_locked_tip">先完成上一关</string>
+    <string name="level_open_tip">进入第 %1$d 关</string>
+
+
     <string name="level_add_1">加法 I</string>
     <string name="level_add_2">加法 II</string>
     <string name="level_add_3">加法 III</string>
     <string name="level_equal_5_1">等于五 I</string>
     <string name="level_equal_5_2">等于五 II</string>
-    <string name="level_locked_tip">先完成上一关</string>
-    <string name="level_open_tip">进入第 %1$d 关</string>
+    <string name="level_add_review">复习</string>
+
+
+
+    <string name="class_title2">5以内减法</string>
+    <string name="level_sub_1">减法 I</string>
+    <string name="level_sub_2">减法 II</string>
+    <string name="level_sub_3">减法 III</string>
+    <string name="level_sub_4">减法 IV</string>
+    <string name="level_sub_review">复习</string>
+
+
+
 
 
 <!--  答题页面：键盘 题目-->
@@ -41,6 +56,7 @@
 
 
     <string name="review">复习</string>
+
 
 
 </resources>

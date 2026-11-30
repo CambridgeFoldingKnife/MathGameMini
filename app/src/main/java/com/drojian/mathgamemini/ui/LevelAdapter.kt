@@ -1,4 +1,4 @@
-package com.drojian.mathgamemini
+package com.drojian.mathgamemini.ui
 
 import android.view.LayoutInflater
 import android.view.View
@@ -6,8 +6,12 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.drojian.mathgamemini.entity.Level
+import com.drojian.mathgamemini.R
+import com.drojian.mathgamemini.entity.Chapter
 
 class LevelAdapter (
+    private val chapterId: Int,
     private val levelList: ArrayList<Level>,
     private val openLevel: Int,
     private val listener: OnLevelClick)
@@ -61,16 +65,17 @@ class LevelAdapter (
 
 
         holder.itemView.setOnClickListener {
-            listener.onLevelClick(level)
+            listener.onLevelClick(chapterId,level)
         }
     }
 
     override fun getItemCount(): Int {
         return levelList.size
     }
+    //点击回调传过去
     interface OnLevelClick{
-        fun onLevelClick(level: Level)
-    }
+        fun onLevelClick(chapterId: Int,level: Level)
+    }     
 
 
 

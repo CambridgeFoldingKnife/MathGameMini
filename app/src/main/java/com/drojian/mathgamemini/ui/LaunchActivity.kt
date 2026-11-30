@@ -1,6 +1,5 @@
-package com.drojian.mathgamemini
+package com.drojian.mathgamemini.ui
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -11,19 +10,23 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import com.drojian.mathgamemini.R
 
 //启动页，点击开始后跳转
 class LaunchActivity : AppCompatActivity() {
-    private lateinit var startButton: TextView //延时给值用lateinit
+    private lateinit var startButton: TextView
     private lateinit var dogImage : ImageView
     private lateinit var loadingDots: LinearLayout
     private lateinit var dots: Array<View>
-    private val handle = Handler(Looper.getMainLooper())//定义一个延时器
+    //任务管理对象：只负责将任务丢入任务队列。
+    //looper是某个线程的任务队列，getMainLooper指定当前主线程。
+    private val handle = Handler(Looper.getMainLooper())
     private var isJumped =false//判断是否已经跳转了
     private var currentDot = 0
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_launch)
@@ -37,7 +40,7 @@ class LaunchActivity : AppCompatActivity() {
             findViewById(R.id.dot_3)
         )
         //判断是否是第一次打开游戏，是的话加载 开始按钮
-        val sp =getSharedPreferences("math_game", Context.MODE_PRIVATE)
+        val sp =getSharedPreferences("math_game", MODE_PRIVATE)
         val openTimes = sp.getInt("open_times",0)//获取open_times这个键存的值，如果这个key没有就值就设为0
         if(openTimes==0){
             startButton.visibility = View.VISIBLE
@@ -83,23 +86,25 @@ class LaunchActivity : AppCompatActivity() {
     private fun startDotRun(){
         currentDot = 0
         showDot(currentDot)
+        //重置一个空的队列，防止重复启动 多个延迟队列叠加。可能点出现加速现象。
+        //null：不按token过滤，全部取消
+        handle.removeCallbacksAndMessages(null)
         handle.postDelayed({showNextDot()},300L)
     }
     //展示当前点
     private fun showDot(index : Int){
         for (i in 0 until dots.size){
-            dots[i].alpha = 0.3f     //其他点 透明度0.3
+            dots[i].alpha = 0.3f     //刚开始三个带你都是不透明度0.3
         }
-        dots[index].alpha = 1f  //当前透明度 1
+        dots[index].alpha = 1f  //当前点最终不透明度 1
     }
-    //展示下一个点  3ms 一次
+    //展示下一个点  300ms 一次
     private fun showNextDot(){
         currentDot = currentDot+1
         if (currentDot==dots.size)  currentDot=0
 
         showDot(currentDot)
         handle.postDelayed({showNextDot()},300L)
-
 
     }
 
@@ -109,7 +114,7 @@ class LaunchActivity : AppCompatActivity() {
             return
         }
         isJumped =true
-        val sp = getSharedPreferences("math_game", Context.MODE_PRIVATE)
+        val sp = getSharedPreferences("math_game", MODE_PRIVATE)
         val openTimes = sp.getInt("open_times",0)
         sp.edit().putInt("open_times",openTimes+1).apply()
 
@@ -122,4 +127,6 @@ class LaunchActivity : AppCompatActivity() {
         super.onDestroy()
         handle.removeCallbacksAndMessages(null)
     }
+
+
 }

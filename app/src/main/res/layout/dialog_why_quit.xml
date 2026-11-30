@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- 弹窗主体 -->
+    <LinearLayout
+        android:id="@+id/layout_why_quit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="100dp"
+        android:background="@drawable/bg_dialog_round"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/dp_24"
+        android:paddingTop="@dimen/dp_32"
+        android:paddingEnd="@dimen/dp_24"
+        android:paddingBottom="@dimen/dp_24"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- 标题 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="为什么放弃了？"
+            android:textColor="@color/black"
+            android:textSize="@dimen/sp_24"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_why_difficuty"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_60"
+            android:background="@drawable/bg_key_ok"
+            android:text="太难了"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sp_20"
+            android:layout_marginStart="@dimen/dp_24"
+            android:layout_marginEnd="@dimen/dp_24"
+            android:layout_marginTop="@dimen/dp_16"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/tv_why_jiandan"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_60"
+            android:background="@drawable/bg_key_ok"
+            android:text="太简单了"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sp_20"
+            android:layout_marginStart="@dimen/dp_24"
+            android:layout_marginEnd="@dimen/dp_24"
+            android:layout_marginTop="@dimen/dp_8"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/tv_why_witedo"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_60"
+            android:background="@drawable/bg_key_ok"
+            android:text="稍后再做"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sp_20"
+            android:layout_marginStart="@dimen/dp_24"
+            android:layout_marginEnd="@dimen/dp_24"
+            android:layout_marginTop="@dimen/dp_8"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/tv_why_feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="反馈"
+            android:textSize="@dimen/sp_16"
+            android:layout_marginTop="@dimen/dp_24"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:fontFamily="@font/font_num"
+            android:clickable="true"
+            android:focusable="true"/>
+        <View
+            android:layout_width="@dimen/dp_32"
+            android:layout_height="@dimen/dp_2"
+            android:layout_marginTop="@dimen/dp_2"
+            android:background="@color/text_gray" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/iv_dialog_dog"
+        android:layout_width="160dp"
+        android:layout_height="112dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/pic_anim_bottom_dialog_dog_open_eyes"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

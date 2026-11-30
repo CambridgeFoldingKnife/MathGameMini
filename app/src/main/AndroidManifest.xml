@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MathGameMini">
         <activity
-            android:name=".LaunchActivity"
+            android:name=".ui.LaunchActivity"
             android:exported="true"
               android:screenOrientation="portrait">
             <intent-filter>
@@ -22,17 +22,17 @@
         </activity>
 
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="portrait"
             />
-   <activity android:name=".LevelActivity"
+   <activity android:name=".ui.LevelActivity"
        android:exported="false"
        android:screenOrientation="portrait"/>
 
         <activity
-            android:name=".ResultActivity"
+            android:name=".ui.ResultActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 

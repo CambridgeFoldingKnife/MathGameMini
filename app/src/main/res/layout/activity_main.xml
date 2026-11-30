@@ -8,7 +8,7 @@
     android:background="@color/home_bg"
     android:orientation="vertical"
     android:clipChildren="false"
-    tools:context=".MainActivity">
+    tools:context=".ui.MainActivity">
 <!--    跟布局加上一个白色占位-->
     <View
         android:id="@+id/top_space"
@@ -76,17 +76,7 @@
         android:layout_height="1dp"
         android:background="@color/divider" />
 
-    <!-- 课程标题 -->
-    <TextView
-        android:id="@+id/tv_course_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="@dimen/dp_24"
-        android:text="@string/class_title1"
-        android:textColor="@color/text_dark"
-        android:textSize="@dimen/sp_20"
-        android:textStyle="bold" />
+
 
 
     <!--中间关卡部分-->
@@ -96,66 +86,27 @@
         android:layout_weight="1"
         android:layout_marginStart="@dimen/dp_8"
         android:layout_marginEnd="@dimen/dp_8"
-        android:layout_marginTop="@dimen/dp_64"
+        android:layout_marginTop="@dimen/dp_8"
         android:clipChildren="false">
 
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_level_list"
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/sv_chapters"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/bg_level_card"
-            android:elevation="@dimen/dp_2"
-            android:clipChildren="false"
-            android:paddingStart="@dimen/dp_16"
-            android:paddingEnd="@dimen/dp_16"
-            android:paddingTop="54dp"
-            android:paddingBottom="@dimen/dp_16"
-            tools:listitem="@layout/item_level"
-            tools:itemCount="5"/>
+            android:clipToPadding="false"
+            android:paddingEnd="@dimen/dp_8"
+            android:paddingStart="@dimen/dp_8"
+            android:paddingTop="@dimen/dp_16"
+            android:paddingBottom="@dimen/dp_16">
+<!--            章节容器-->
 
-        <!--   小旗子-->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="@dimen/dp_96"
-            android:layout_height="@dimen/dp_96"
-            android:layout_gravity="top|center_horizontal"
-            android:elevation="@dimen/dp_4"
-            android:translationY="-48dp">
-
-            <ImageView
-                android:id="@+id/iv_flag"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:background="@drawable/bg_badge_ring"
-
-                android:padding="@dimen/dp_8"
-                android:contentDescription="@null"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:srcCompat = "@drawable/vector_ic_math_set_on_1" />
-
-
-            <TextView
-                android:id="@+id/tv_set_index"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/ll_chapters"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/font_num"
-                android:includeFontPadding="false"
-                android:text="1"
-                android:textColor="@color/white"
-                android:textSize="@dimen/sp_20"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@+id/iv_flag"
-                app:layout_constraintEnd_toEndOf="@+id/iv_flag"
-                app:layout_constraintHorizontal_bias="0.69"
-                app:layout_constraintStart_toStartOf="@+id/iv_flag"
-                app:layout_constraintTop_toTopOf="@+id/iv_flag"
-                app:layout_constraintVertical_bias="0.1" />
+                android:orientation="vertical" />
 
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
 
 
 

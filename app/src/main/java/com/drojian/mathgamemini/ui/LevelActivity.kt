@@ -1,23 +1,28 @@
-package com.drojian.mathgamemini
+package com.drojian.mathgamemini.ui
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import kotlin.random.Random
+import androidx.activity.addCallback
+import com.drojian.mathgamemini.entity.AnswerDialog
+import com.drojian.mathgamemini.R
+import com.drojian.mathgamemini.base.BaseActivity
+import com.drojian.mathgamemini.entity.Chapter
+import com.drojian.mathgamemini.entity.ChapterData
+import com.drojian.mathgamemini.entity.Level
 
 const val applesMaxNum = 3 //全局常量最多一行 3 个苹果
 
 class LevelActivity : BaseActivity() {
-    private lateinit var progressText: TextView    // 顶部进度
+    private lateinit var progressText: LevelProgress    // 顶部进度
     private lateinit var heartText: TextView  // 顶部红心
     private lateinit var leftNumber: TextView//被加数
     private lateinit var rightNumber: TextView//加数
@@ -29,11 +34,19 @@ class LevelActivity : BaseActivity() {
     private lateinit var checkButton: TextView //检查提交按钮
     private lateinit var skipButton: TextView//跳过按钮
     private lateinit var hintButton: ImageView//提示按钮。
+
+    private lateinit var currtenLevel: Level //当前关卡
+
+    private lateinit var currentChapter: Chapter//存储当前的章节
+
+    private lateinit var operatorText: TextView//当前关卡的操作符
     private var answer = ""  //用户答案
     private var levelId = 1//当前关卡 id
+
+    private var chapterId = 1
     private var maxAnswerLength = 2  //答案最多几位
-    private val maxNumber = 5//当前关卡的最大数字 起始 是5 以内加减法
-    private val totalQuestions = 7//没小关 7 道题
+    private var maxNumber = 5//当前关卡的最大数字 起始 是5 以内加减法
+    private var totalQuestions = 7//没小关 7 道题
     private var cunrrentQusetions = 1 //当前的关卡数
     private var leftValue = 0
     private var rightValue = 0
@@ -41,6 +54,8 @@ class LevelActivity : BaseActivity() {
     private var heartCount = 5//剩余红心
     private var wrongTimes = 0//失败过几次
     private var showingCorrect = false//是否已经显示过正确答案 标记位
+
+    private var isShowGood = false//是否已经显示good动画
 
     //private var wrongTips: PopupWindow?=null
 
@@ -56,9 +71,36 @@ class LevelActivity : BaseActivity() {
             findViewById(R.id.top_space),
             findViewById(R.id.bottom_space)
         )
-
+        //读取关卡配置
         levelId = intent.getIntExtra("level_id", 1)
-        setAnswerLimit(10)
+        chapterId = intent.getIntExtra("chapter_id", 1)
+
+        val chapter = ChapterData.findChapterById(this, chapterId)
+        if (chapter == null) {
+            finish()//关闭 直接到首页
+            return
+        }
+        val level = ChapterData.findLevelById(this, chapterId, levelId)
+        if (level == null) {
+            finish()
+            return
+        }
+        // 保存当前关卡
+        currtenLevel = level
+        // 保存当前章节，后面出题要用 operation 和 maxNumber
+        currentChapter = chapter
+        maxNumber = currentChapter.maxNumber
+
+        totalQuestions = currtenLevel.questionCount
+
+        //设置答案最大长度 加法可能多一位。减法就是最大那个数的长度
+        val maxAnswerLength = if (currentChapter.operation == "add") {
+            currentChapter.maxNumber * 2
+        } else {
+            currentChapter.maxNumber
+        }
+        setAnswerLimit(maxAnswerLength) //设置最大的答案位数
+
         progressText = findViewById(R.id.tv_progress)
         heartText = findViewById(R.id.tv_heart)
         leftNumber = findViewById(R.id.tv_left_num)
@@ -71,30 +113,32 @@ class LevelActivity : BaseActivity() {
         skipButton = findViewById(R.id.btn_skip)
         hintButton = findViewById(R.id.iv_hint) //提示按钮灯泡
 
+        operatorText = findViewById(R.id.tv_plus)//找到小题运算符 + - x /
+
         /*
         * getstring 是 content 包下用来填充 string 中占位符用的
         * content 包
         *
         * 爱心的初始化放在这个 sp 容器中，如果没有就初始化为 5
         * */
-        val sp = getSharedPreferences("math_game", Context.MODE_PRIVATE)
-        heartCount = sp.getInt("hearts",5)
+        val sp = getSharedPreferences("math_game", MODE_PRIVATE)
+        heartCount = sp.getInt("hearts", 5)
 
         heartText.text = getString(R.string.heart_format, heartCount)//初始化爱心 5 个
         newQuestions()
 
-
+//======================退出本关卡逻辑===
         //  左上角关闭按钮弹出弹窗
         findViewById<TextView>(R.id.tv_close).setOnClickListener {
             showQuitDialog()
         }
 
-        /*// 系统返回键也弹放弃本关弹窗
+        // 系统返回键也弹放弃本关弹窗
         onBackPressedDispatcher.addCallback(this) {
             showQuitDialog()
-        }*/
+        }
 
-        //关闭按钮
+        //提示灯泡 按钮
         hintButton.setOnClickListener {
             //todo:提示功能未开发
             Toast.makeText(this, "提示功能待开发！", Toast.LENGTH_SHORT).show()
@@ -113,12 +157,12 @@ class LevelActivity : BaseActivity() {
 
         //回退数字绑定点击事件
         deleteButton.setOnClickListener {
-            if (answer.isNotEmpty()) {//有答案答案不为空
+            if (answer.isNotEmpty()) {//有答案
                 answer = answer.substring(0, answer.length - 1)
                 updateAnswerView()
             }
-
         }
+
 
         // 初始显示 ?，隐藏三个按钮
         updateAnswerView()
@@ -129,6 +173,11 @@ class LevelActivity : BaseActivity() {
 
         //检查按钮
         checkButton.setOnClickListener {
+            //结束这个点击事件监听器，防止重复点击。
+            if (isShowGood) {
+                return@setOnClickListener
+            }
+
             if (showingCorrect) {// 正确答案弹窗正在显示 键盘检查按钮不负责继续
                 Toast.makeText(this, "请点击弹窗里的继续", Toast.LENGTH_SHORT).show()
             } else if (answer.isEmpty()) {
@@ -136,7 +185,13 @@ class LevelActivity : BaseActivity() {
             } else {
                 val userAnswer = answer.toInt()
                 if (userAnswer == correctAnswer) { //用户答案正确
-                    goNextQuestion() //是否能走到下一题，需要配合检查爱心数量。
+                    isShowGood = true
+                    showingGood()
+                    //做一个延迟再进入下一题
+                    checkButton.postDelayed({
+                        isShowGood = false
+                        goNextQuestion() //是否能走到下一题，需要配合检查爱心数量。
+                    }, 800)
                 } else { //用户答案错误
                     handleWrongAnswer() //判断第几次错，逻辑不一样
                 }
@@ -146,28 +201,53 @@ class LevelActivity : BaseActivity() {
 
     }
 
-/*在关卡页放弃 本校题
-* */
+
+    /*在关卡页放弃 本小题点击之后的多种选择
+    * */
     private fun showQuitDialog() {
         AnswerDialog(this).showQuit(
-            onGiveUp = { finish() },
-            onContinue = { },
-            //todo：反馈功能未做
-            onFeedBack = {
-                // 反馈页还没做，先提示
-                Toast.makeText(this, "反馈功能未做，占位用！", Toast.LENGTH_SHORT).show()
+            onGiveUp = {  // 先问原因，不直接退出
+                showWhyQuitDialog()
+            }, //放弃关闭本页面
+            onContinue = { },    //继续无事发生：弹窗关闭，已在 answerDialog中写了
+            onFeedBack = {  //在输入框输入建议之后，点击提交弹窗
+                AnswerDialog(this).showFeedback { feedback ->
+                    Toast.makeText(this, "感谢您，反馈已提交", Toast.LENGTH_SHORT).show()
+                }
             }
         )
     }
 
+    /*处理上面的放弃选项的逻辑
+          放弃原因
+    * */
+    fun showWhyQuitDialog() {
+        AnswerDialog(this).showWhyQuit(
+            onReason = {
+//            //后续可以记录原因值，现在不记录直接关闭关卡页
+                    reason ->
+                finish()
+            }, onFeedback = { //为什么放弃弹窗中的关闭弹窗逻辑，这里需要弹出编辑框然后 点击提交之后需要关闭关卡页
+                AnswerDialog(this).showFeedback { feedback ->
+                    Toast.makeText(this, "感谢您，您的反馈已提交。", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+            }
+
+        )
+
+    }
 
 
     /*
-    * 用来生成最新的题目*/
+    * 用来生成最新的题目==============================================
+    * */
     private fun newQuestions() {
-        leftValue = Random.nextInt(0, maxNumber + 1)
-        rightValue = Random.nextInt(0, maxNumber + 1)
-        correctAnswer = leftValue + rightValue
+        when (currentChapter.operation) {
+            "add" -> creatAddQuestion()
+            "sub" -> createSubQuestion()
+        }
+
         leftNumber.text = leftValue.toString()
         rightNumber.text = rightValue.toString()
         //展示苹果
@@ -177,16 +257,31 @@ class LevelActivity : BaseActivity() {
 //重置 错误状态 和 显示正确答案弹窗
         wrongTimes = 0
         showingCorrect = false
-        progressText.text = getString(
-            R.string.level_progress,
-            cunrrentQusetions,
-            totalQuestions
-        )
+        //顶部的进度 动画。
+        val progress = (cunrrentQusetions - 1).toFloat() / totalQuestions
+        progressText.setProgress(progress)
+    }
 
+    //加法题目
+    private fun creatAddQuestion() {
+        leftValue = Random.nextInt(0, maxNumber + 1)
+        rightValue = Random.nextInt(0, maxNumber + 1)
+        correctAnswer = leftValue + rightValue
+
+        operatorText.text = "+"
+    }
+
+    //减法题目
+    private fun createSubQuestion() {
+        leftValue = Random.nextInt(0, maxNumber + 1)//被减数
+        rightValue = Random.nextInt(0, leftValue + 1)//减数
+        correctAnswer = leftValue - rightValue
+        operatorText.text = "-"
 
     }
 
-    //刷新答案和按钮的显示
+
+    //刷新答案和按钮的显示=======================
     private fun updateAnswerView() {
         //如果每填就是？
         if (answer.isEmpty()) {
@@ -201,6 +296,7 @@ class LevelActivity : BaseActivity() {
             checkButton.visibility = View.VISIBLE
         }
     }
+
 
     // 根据答案最大值，算出最多输入几位
     private fun setAnswerLimit(maxAnswer: Int) {
@@ -217,12 +313,12 @@ class LevelActivity : BaseActivity() {
                 heartText.text = getString(R.string.heart_format, heartCount)
             }
             // 整个小关第一次做错：弹底部鼓励弹窗
-           if(!hasShownFirstWrongTip){
-               hasShownFirstWrongTip = true
-               AnswerDialog(this).showFirstWrong()
-           }else{//不是整个关卡的第一次错误：后续又有第一次错
-              showWrongTip()
-           }
+            if (!hasShownFirstWrongTip) {
+                hasShownFirstWrongTip = true
+                AnswerDialog(this).showFirstWrong()
+            } else {//不是整个关卡的第一次错误：后续又有第一次错
+                showWrongTip()
+            }
             answer = ""
             updateAnswerView()
         } else {//第二次错
@@ -234,12 +330,13 @@ class LevelActivity : BaseActivity() {
             updateAnswerView()
         }
     }
-/*答错题了就保存在 爱心数量这个 sp 容器中
-* */
+
+    /*答错题了就保存在 爱心数量这个 sp 容器中
+    * */
     private fun saveHearCount() {
-      val sp =getSharedPreferences("math_game", Context.MODE_PRIVATE)
-      val editor = sp.edit()
-          editor.putInt("hearts",heartCount).apply()
+        val sp = getSharedPreferences("math_game", MODE_PRIVATE)
+        val editor = sp.edit()
+        editor.putInt("hearts", heartCount).apply()
     }
 
     /*展示正确答案底部弹窗
@@ -252,16 +349,16 @@ class LevelActivity : BaseActivity() {
         }
     }
 
-/*顶部的黄色警告弹窗====
-* */
-    private fun showWrongTip(){
+    /*顶部的黄色警告弹窗====
+    * */
+    private fun showWrongTip() {
         val toast = Toast(this)
         toast.duration = Toast.LENGTH_SHORT
-        toast.view = layoutInflater.inflate(R.layout.answer_wrong_tips,null)
+        toast.view = layoutInflater.inflate(R.layout.answer_wrong_tips, null)
 
-         val topOffset = resources.getDimensionPixelSize(R.dimen.dp_96)
+        val topOffset = resources.getDimensionPixelSize(R.dimen.dp_96)
         toast.setGravity(
-            Gravity.TOP or  Gravity.CENTER_HORIZONTAL,
+            Gravity.TOP or Gravity.CENTER_HORIZONTAL,
             0,
             topOffset
         )
@@ -272,7 +369,7 @@ class LevelActivity : BaseActivity() {
     /*进入下一题
     * */
     private fun goNextQuestion() {
-        if(heartCount<=0){
+        if (heartCount <= 0) {
             showNoHeartDialog()
             return
         }
@@ -282,6 +379,7 @@ class LevelActivity : BaseActivity() {
 
             val intent = Intent(this, ResultActivity::class.java) // 创建跳转
             intent.putExtra("level_id", levelId) // 把当前关卡传过去
+            intent.putExtra("chapter_id", chapterId)//章节数也传过去
             startActivity(intent) // 打开结果页
             finish() // 关闭答题页
             return // 结束当前方法
@@ -295,11 +393,14 @@ class LevelActivity : BaseActivity() {
     * */
     private fun savePassedLevel() {
         val nextLevelId = levelId + 1
-        val sp = getSharedPreferences("math_game", Context.MODE_PRIVATE)
-        val nowLevel = sp.getInt("passed_level", 1)//取一下，现在干到第几关了
-        //更新一下已经通过的关卡数，避免我连着干到4关 然后其实一直是第二关在无限读档
+        //每一章都独立保存
+        val key = "passed_level_chapter_${chapterId}"
+
+        val sp = getSharedPreferences("math_game", MODE_PRIVATE)
+        val nowLevel = sp.getInt(key, 1)
+
         if (nextLevelId > nowLevel) {
-            sp.edit().putInt("passed_level", nextLevelId).apply()
+            sp.edit().putInt(key, nextLevelId).apply()
         }
 
     }
@@ -379,6 +480,81 @@ class LevelActivity : BaseActivity() {
         parent.addView(image)
 
     }
+
+
+    /*显示 good 做对题了动画  大大的Good
+    * */
+    private fun showingGood() {
+        // 1. 获取 Activity 根布局
+        val root = findViewById<ViewGroup>(android.R.id.content)
+
+        // 2. 创建图片
+        val image = ImageView(this)
+        image.setImageResource(R.drawable.pic_correct_good)
+
+        // 3. 设置图片大小
+        val width = (resources.displayMetrics.widthPixels * 0.45f).toInt()
+
+        // 4. 设置图片居中
+        val params = FrameLayout.LayoutParams(
+            width,
+            FrameLayout.LayoutParams.WRAP_CONTENT
+        )
+        params.topMargin = 450
+        params.gravity = Gravity.CENTER_HORIZONTAL
+
+        // 5. 把图片添加到界面
+        root.addView(image, params)
+
+        // 6. 播放动画
+        image.animate()
+            .scaleX(1f)
+            .scaleY(1f)
+            .alpha(0f)
+            .setDuration(800)
+            .withEndAction {
+                root.removeView(image)
+            }
+            .start()
+
+    }
+    /*    进阶版  有放大和淡出效果
+    private fun showingGood() {
+        val root = findViewById<ViewGroup>(android.R.id.content)
+        val image = ImageView(this)
+        image.setImageResource(R.drawable.pic_correct_good)
+        image.scaleType = ImageView.ScaleType.FIT_START
+        image.adjustViewBounds = true
+
+        val width = (resources.displayMetrics.widthPixels * 0.45f).toInt()
+
+        val params = FrameLayout.LayoutParams(
+            width,
+            FrameLayout.LayoutParams.WRAP_CONTENT
+        )
+        params.topMargin = 450
+        params.gravity = Gravity.CENTER_HORIZONTAL
+
+        root.addView(image, params)
+
+        image.scaleX = 0.5f
+        image.scaleY = 0.5f
+        image.animate()
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(250)
+            .withEndAction {
+                image.animate()
+                    .alpha(0f)
+                    .setDuration(350)
+                    .withEndAction {
+                        root.removeView(image)
+                    }
+                    .start()
+            }
+            .start()
+
+    }*/
 
 
 }

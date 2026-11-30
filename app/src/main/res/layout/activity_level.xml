@@ -35,15 +35,14 @@
         android:textSize="@dimen/sp_32"/>
 
 <!--  进度条-->
-<TextView
+<com.drojian.mathgamemini.ui.LevelProgress
     android:id="@+id/tv_progress"
     android:layout_width="0dp"
-    android:layout_height="wrap_content"
+    android:layout_height="@dimen/dp_16"
     android:layout_weight="1"
     android:gravity="center"
-    android:textColor="@color/text_dark"
-    android:textSize="@dimen/sp_16"
-    tools:text = "第 1/5 题"/>
+    android:layout_marginStart="@dimen/dp_8"
+    android:layout_marginEnd="@dimen/dp_8"/>
 <!--爱心-->
     <TextView
         android:id="@+id/tv_heart"
