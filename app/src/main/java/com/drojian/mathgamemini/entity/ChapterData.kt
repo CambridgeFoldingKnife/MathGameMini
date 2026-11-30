@@ -31,6 +31,8 @@ object ChapterData {
             Chapter(2, context.getString(R.string.class_title2), "sub", 5, 4,subLevels)
         )
 
+
+
        return list
     }
 
@@ -47,15 +49,10 @@ object ChapterData {
 
 
     //根据 章节 id 和关卡 id 查找关卡
-    fun findLevelById(
-        context: Context,
-        chapterId: Int,
-        levelId: Int
-    ): Level?{
-       //先找到章节
-    val chapter = findChapterById(context,chapterId)
-        ?: return null
- //遍历所有小关 找相同的
+    fun findLevelById(context: Context, chapterId: Int, levelId: Int): Level?{
+       //先找到对应的章节
+    val chapter = findChapterById(context,chapterId) ?: return null
+        //遍历所有小关 找相同的
         for (level in chapter.levels){
             if(level.id ==levelId) return level
         }

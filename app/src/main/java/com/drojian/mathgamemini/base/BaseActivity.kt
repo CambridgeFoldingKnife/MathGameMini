@@ -19,14 +19,14 @@ abstract class BaseActivity : AppCompatActivity() {
         val root = findViewById<View>(R.id.content)
 
         /*
-        viewCompat 兼容性工具类。
+        viewCompat 兼容性工具类。将高版本才有的 view 方法转成低版本也能用的方法
         setOnApplyWindowInsetsListener：定义一个监听器。
         root：指定监听那个 view。
         insets：系统传递过来的窗口边缘消息
         意思是：当系统需要告诉这个 View 状态栏、导航栏等区域的信息时，执行这里的代码。
 
-        参数： （view，系统的窗口的边缘信息）这里不需要用到被监听的 view，所以直接 _ 占位忽略
-        * */
+        参数： （view，系统的窗口的边缘信息）这里不需要用到被监听的 view，所以直接 _ 占位即可
+        */
         ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             //WindowInsetsCompat 是 AndroidX 提供的兼容类，用于处理不同 Android 版本的窗口边缘信息。
             //Type.systemBars() 表示获取系统栏类型的信息。
@@ -46,6 +46,9 @@ abstract class BaseActivity : AppCompatActivity() {
             bottomSpace.requestLayout()
             insets     //这里返回 inset  它是一个装着边缘信息的对象类型：WindowInsetsCompat
         }
+
+
+
     }
 
 

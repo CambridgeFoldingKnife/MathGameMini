@@ -54,10 +54,8 @@ class LevelActivity : BaseActivity() {
     private var heartCount = 5//剩余红心
     private var wrongTimes = 0//失败过几次
     private var showingCorrect = false//是否已经显示过正确答案 标记位
-
     private var isShowGood = false//是否已经显示good动画
-
-    //private var wrongTips: PopupWindow?=null
+    private var contiuneYes = 0  //最大连续做对的题目数量连着答对 3和6会出来狗头 棒棒
 
     // 整个小关是否已经弹过第一次做错底部弹窗
 // 只在 onCreate 默认 false，不在 newQuestions() 重置
@@ -93,13 +91,15 @@ class LevelActivity : BaseActivity() {
 
         totalQuestions = currtenLevel.questionCount
 
-        //设置答案最大长度 加法可能多一位。减法就是最大那个数的长度
-        val maxAnswerLength = if (currentChapter.operation == "add") {
+        //当前章节可能出现的最大答案
+        val maxAnswer = if (currentChapter.operation == "add") {
             currentChapter.maxNumber * 2
         } else {
             currentChapter.maxNumber
         }
-        setAnswerLimit(maxAnswerLength) //设置最大的答案位数
+
+        //键盘可以输入的最大位数
+        maxAnswerLength = maxAnswer.toString().length
 
         progressText = findViewById(R.id.tv_progress)
         heartText = findViewById(R.id.tv_heart)
@@ -185,6 +185,10 @@ class LevelActivity : BaseActivity() {
             } else {
                 val userAnswer = answer.toInt()
                 if (userAnswer == correctAnswer) { //用户答案正确
+
+                    // 进行连续答对题的判断 3 6
+                    handleCorrectAnswer()
+/*
                     isShowGood = true
                     showingGood()
                     //做一个延迟再进入下一题
@@ -192,13 +196,42 @@ class LevelActivity : BaseActivity() {
                         isShowGood = false
                         goNextQuestion() //是否能走到下一题，需要配合检查爱心数量。
                     }, 800)
+
+                    */
                 } else { //用户答案错误
                     handleWrongAnswer() //判断第几次错，逻辑不一样
                 }
             }
         }
 
+    }
 
+    /*
+    处理题目答对的逻辑*/
+    private fun handleCorrectAnswer() {
+        isShowGood = true
+        if (wrongTimes==0)
+            contiuneYes+=1
+        else
+            contiuneYes =0
+
+        if(contiuneYes==3||contiuneYes==6){
+            //todo:连胜小狗动画
+            showContiuneYesDog()
+        }else{//普通胜利 good 一下
+            showingGood()
+        }
+        val delayTime  = if (contiuneYes==3||contiuneYes==6) 2000L else 800L
+       //检查按钮延迟动画
+        checkButton.postDelayed({
+            isShowGood = false
+            goNextQuestion()
+        },delayTime)
+
+    }
+
+    private fun showContiuneYesDog() {
+        TODO("Not yet implemented")
     }
 
 
@@ -298,14 +331,10 @@ class LevelActivity : BaseActivity() {
     }
 
 
-    // 根据答案最大值，算出最多输入几位
-    private fun setAnswerLimit(maxAnswer: Int) {
-        maxAnswerLength = maxAnswer.toString().length
-    }
-
     //错误判断:第一次错或者第二次错
     private fun handleWrongAnswer() {
-        if (wrongTimes == 0) {//第一次错
+        if (wrongTimes == 0) {//第一次答题错
+            contiuneYes =0 //清空连胜数量
             wrongTimes = 1
             if (heartCount > 0) {
                 heartCount -= 1
