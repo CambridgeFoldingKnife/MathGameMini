@@ -192,13 +192,21 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
      */
     private fun showNoHeartDialog() {
         AnswerDialog(this).showNoHeart(
-            onReview = {
-                Toast.makeText(this, "复习页还没做，占个位置", Toast.LENGTH_SHORT).show()
+            onReview = {//跳转复习页面集训复习
+                startActivity(Intent(this, GoReviewActivity::class.java))
+             /*这里不能提前 finish
+             mainActivity->没爱心了->走弹窗-> 点击进 GoReviewActivity 页面 如果 finish 了mainActivity 就没了。
+             然后在 GoReviewActivity 点击取消再 finish 退出GoReviewActivity，那么栈空间没有 activity 闪退回桌面
+             * */
+            // finish()
+//                Toast.makeText(this, "复习页还没做，占个位置", Toast.LENGTH_SHORT).show()
             },
             onClose = {
 
             }
         )
+
+
     }
 
 

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cl_review_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <View
+        android:id="@+id/review_top_space"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white"
+        app:layout_constraintTop_toBottomOf="parent"/>
+
+
+    <ImageView
+        android:id="@+id/iv_review_pencile"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:src="@drawable/pic_ic_review"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:scaleType="fitCenter"
+        app:layout_constraintVertical_bias="0.2"/>
+
+    <TextView
+        android:id="@+id/tv_review_test"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/sp_40"
+        android:text="练习"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@+id/iv_review_pencile"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/dp_30"/>
+
+    <TextView
+        android:id="@+id/tv_review_tips"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="@dimen/sp_16"
+        android:textColor="@color/text_gray"
+        android:text="答对 6 个问题就可以获得爱心啦。"
+        app:layout_constraintTop_toBottomOf="@+id/tv_review_test"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/dp_8"/>
+
+    <TextView
+        android:id="@+id/tv_review_start"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/dp_48"
+        android:background="@drawable/bg_key_ok"
+        app:layout_constraintTop_toTopOf="@+id/tv_review_tips"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="@dimen/dp_40"
+        android:layout_marginEnd="@dimen/dp_40"
+        android:layout_marginBottom="@dimen/dp_16"
+        app:layout_constraintVertical_bias="0.8"
+        android:text="开始"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="@dimen/sp_20"
+        android:fontFamily="@font/font_num"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <TextView
+        android:id="@+id/tv_review_cancel"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/dp_48"
+        android:text="取消"
+        android:background="@color/white"
+        android:layout_marginStart="@dimen/dp_40"
+        android:layout_marginEnd="@dimen/dp_40"
+        app:layout_constraintTop_toBottomOf="@+id/tv_review_start"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center"
+        android:textSize="@dimen/sp_20"
+        android:fontFamily="@font/font_num"
+        android:textStyle="bold"
+        android:textColor="@color/text_gray"
+        android:layout_marginTop="@dimen/dp_8"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <View
+        android:id="@+id/review_bottom_space"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white"
+        app:layout_constraintTop_toBottomOf="parent"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

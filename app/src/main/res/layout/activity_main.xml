@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/home_bg"
     android:orientation="vertical"
-    android:clipChildren="false"
+    android:clipChildren="true"
     tools:context=".ui.MainActivity">
 <!--    跟布局加上一个白色占位-->
     <View
@@ -86,19 +86,22 @@
         android:layout_weight="1"
         android:layout_marginStart="@dimen/dp_8"
         android:layout_marginEnd="@dimen/dp_8"
-        android:layout_marginTop="@dimen/dp_8"
-        android:clipChildren="false">
+        android:layout_marginTop="@dimen/dp_4"
+        android:clipChildren="true">
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/sv_chapters"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:scrollbars="none"
             android:clipToPadding="false"
             android:paddingEnd="@dimen/dp_8"
             android:paddingStart="@dimen/dp_8"
             android:paddingTop="@dimen/dp_16"
             android:paddingBottom="@dimen/dp_16">
-<!--            章节容器-->
+
+<!--          章节容器-->
 
             <LinearLayout
                 android:id="@+id/ll_chapters"
@@ -107,8 +110,6 @@
                 android:orientation="vertical" />
 
         </androidx.core.widget.NestedScrollView>
-
-
 
     </FrameLayout>
 

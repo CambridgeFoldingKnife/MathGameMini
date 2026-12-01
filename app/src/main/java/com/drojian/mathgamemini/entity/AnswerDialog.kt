@@ -159,8 +159,10 @@ fun showNoHeart(onReview:() -> Unit,onClose:()-> Unit){
     //点击复习按钮跳到 onreview 后续谁调用这个弹窗谁自定义这个函数。
     //但是后续都是跳转到复习页面
     reviewBoard?.setOnClickListener {
+        dialog.dismiss() //先关闭弹窗然后调用 onReview 触发函数
         onReview()
     }
+
     //不了谢谢
     thankText?.setOnClickListener {
         dialog.dismiss()

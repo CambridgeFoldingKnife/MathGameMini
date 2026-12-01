@@ -3,6 +3,7 @@ package com.drojian.mathgamemini.ui
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.drojian.mathgamemini.R
 import com.drojian.mathgamemini.base.BaseActivity
@@ -33,20 +34,47 @@ class ResultActivity : BaseActivity(){
 
         /*点击之后开启下一关  存一下当前关卡
         * */
-        val nextLevel = ChapterData.findLevelById(this,chapterId,levelId+1)
-        if (nextLevel==null){
+        // 先找当前章节的下一章节
+        var nextChapterId = chapterId //没有确定找到下一章节的第一关时候，默认下一章节不变
+        var nextLevelId = levelId + 1
+        val nextLevel = ChapterData.findLevelById(this, chapterId, nextLevelId)
+
+
+        //PS:这里需要定义一个 标记位置，不能再用nextLevel 来进行下面的判断
+        //PS： 因为 nextLevel 是 val 定义的，即使下一关是 null 也不会正常的修改函数值
+        var hasNest = nextLevel!=null
+        if (nextLevel==null){  //如果当前章节的下一章没有关，就找下一章节的。
+            nextChapterId = chapterId+1
+
+            val  nextChapter  = ChapterData.findChapterById(this,nextChapterId)
+
+            if (nextChapter!=null && nextChapter.levels.isNotEmpty() ){
+                // 下一章第一关
+                val firstLevel = nextChapter.levels[0]
+                nextChapterId = nextChapter.id //更新关卡 id
+                nextLevelId = firstLevel.id//更新章节的 id
+
+                hasNest =true
+
+            }
+        }
+
+        if (!hasNest){
             nextButton.visibility = View.GONE
-        }else{
+            //补充完成按钮的左边距  不然 完成 按钮单独存在时偏左
+            val okParams = okButton.layoutParams as LinearLayout.LayoutParams
+            okParams.marginStart = resources.getDimensionPixelSize(R.dimen.dp_24)
+            okButton.layoutParams  = okParams
+        } else{
             nextButton.setOnClickListener {
+                //进入下一关将一些参数带到下一页面去
                 var intent = Intent(this, LevelActivity::class.java)
-                intent.putExtra("level_id", nextLevel.id)
-                intent.putExtra("chapter_id",chapterId)
+                intent.putExtra("level_id", nextLevelId)
+                intent.putExtra("chapter_id",nextChapterId)
                 startActivity(intent)
                 finish()
             }
         }
-
-
 
         /*ok 按钮点击之后关闭结果页
         * */

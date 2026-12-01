@@ -3,6 +3,7 @@ package com.drojian.mathgamemini.ui
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -40,6 +41,9 @@ class LevelActivity : BaseActivity() {
     private lateinit var currentChapter: Chapter//存储当前的章节
 
     private lateinit var operatorText: TextView//当前关卡的操作符
+
+    private lateinit var comboCorrectView: View //连对 3 道的动画
+    private lateinit var comboCorrectText: TextView//绿色气泡
     private var answer = ""  //用户答案
     private var levelId = 1//当前关卡 id
 
@@ -56,6 +60,7 @@ class LevelActivity : BaseActivity() {
     private var showingCorrect = false//是否已经显示过正确答案 标记位
     private var isShowGood = false//是否已经显示good动画
     private var contiuneYes = 0  //最大连续做对的题目数量连着答对 3和6会出来狗头 棒棒
+
 
     // 整个小关是否已经弹过第一次做错底部弹窗
 // 只在 onCreate 默认 false，不在 newQuestions() 重置
@@ -114,6 +119,29 @@ class LevelActivity : BaseActivity() {
         hintButton = findViewById(R.id.iv_hint) //提示按钮灯泡
 
         operatorText = findViewById(R.id.tv_plus)//找到小题运算符 + - x /
+        /*
+            ==============设置连胜 狗头动画
+        * */
+        //找到题目和键盘的布局
+        val playArea = findViewById<FrameLayout>(R.id.fl_play_area)
+        //xml 布局转对象，comboCorrectView是整个罩子区域
+        comboCorrectView = layoutInflater.inflate(
+            R.layout.view_combo_correct,
+            playArea,
+            false
+        )
+        //绿色气泡位置
+        comboCorrectText = comboCorrectView.findViewById(R.id.tv_combo_text)
+        //连胜动画覆盖题目和键盘的位置
+        playArea.addView(
+            comboCorrectView,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+        comboCorrectView.visibility = View.GONE
+
 
         /*
         * getstring 是 content 包下用来填充 string 中占位符用的
@@ -188,16 +216,7 @@ class LevelActivity : BaseActivity() {
 
                     // 进行连续答对题的判断 3 6
                     handleCorrectAnswer()
-/*
-                    isShowGood = true
-                    showingGood()
-                    //做一个延迟再进入下一题
-                    checkButton.postDelayed({
-                        isShowGood = false
-                        goNextQuestion() //是否能走到下一题，需要配合检查爱心数量。
-                    }, 800)
 
-                    */
                 } else { //用户答案错误
                     handleWrongAnswer() //判断第几次错，逻辑不一样
                 }
@@ -210,28 +229,88 @@ class LevelActivity : BaseActivity() {
     处理题目答对的逻辑*/
     private fun handleCorrectAnswer() {
         isShowGood = true
-        if (wrongTimes==0)
-            contiuneYes+=1
+        if (wrongTimes == 0)
+            contiuneYes += 1
         else
-            contiuneYes =0
+            contiuneYes = 0
 
-        if(contiuneYes==3||contiuneYes==6){
-            //todo:连胜小狗动画
+        if (contiuneYes == 3 || contiuneYes == 6) {
+
             showContiuneYesDog()
-        }else{//普通胜利 good 一下
+        } else {//普通胜利 good 一下
             showingGood()
         }
-        val delayTime  = if (contiuneYes==3||contiuneYes==6) 2000L else 800L
-       //检查按钮延迟动画
+        val delayTime = if (contiuneYes == 3 || contiuneYes == 6) 3250L else 1000L
+        //检查按钮延迟动画
         checkButton.postDelayed({
             isShowGood = false
             goNextQuestion()
-        },delayTime)
+        }, delayTime)
 
     }
 
+    /*==============展示狗头动画入场
+    * */
     private fun showContiuneYesDog() {
-        TODO("Not yet implemented")
+        comboCorrectText.text = "太棒了！\n 连续答对 ${contiuneYes}道题 ！"
+
+        comboCorrectView.animate().cancel() //如果上一个动画没结束，直接取消掉
+
+        comboCorrectView.visibility = View.VISIBLE
+
+        //设置动画 进场时间 消失时间等
+        comboCorrectView.alpha  = 1f  //不透明度是 1f = 全显示
+        comboCorrectView.translationX= 0f
+        comboCorrectView.translationY= 0f
+
+       val dogimage = comboCorrectView.findViewById<ImageView>(R.id.iv_combo_dog)
+        dogimage.animate().cancel()//狗动画取消
+        //获取屏幕宽度 让狗从屏幕左边画出来
+        val screenWidth = resources.displayMetrics.widthPixels.toFloat()
+        dogimage.translationX = -screenWidth
+        dogimage.alpha = 1f
+
+        comboCorrectText.translationX = -80f
+        comboCorrectText.alpha = 0f
+
+        //1、狗立马出来 0 - 1s
+        dogimage.animate()
+            .translationX(0f)
+            .setDuration(1000)
+            .start()
+        //2、绿色气泡一个 1s - 2s
+        comboCorrectView.postDelayed({
+            comboCorrectText.animate()
+                .translationX(0f)
+                .alpha(1f)
+                .setDuration(1000)
+                .start()
+        },1000)
+        //3.气泡消失2s - 3s
+        comboCorrectView.postDelayed({
+            comboCorrectText.animate()
+                .alpha(0f)
+                .setDuration(1000)
+                .start()
+        },2000)
+
+        //4、狗消失 3s - 4s
+        comboCorrectView.postDelayed({
+            dogimage.animate()
+                .translationX(-screenWidth)
+                .alpha(0f)
+                .setDuration(1000)
+                .withEndAction {
+                    comboCorrectView.visibility = View.GONE
+                    dogimage.translationX = 0f
+                    dogimage.alpha =1f
+                    comboCorrectText.translationX =0f
+                    comboCorrectView.alpha=1f
+                }
+                .start()
+        },3000)
+
+
     }
 
 
@@ -334,7 +413,7 @@ class LevelActivity : BaseActivity() {
     //错误判断:第一次错或者第二次错
     private fun handleWrongAnswer() {
         if (wrongTimes == 0) {//第一次答题错
-            contiuneYes =0 //清空连胜数量
+            contiuneYes = 0 //清空连胜数量
             wrongTimes = 1
             if (heartCount > 0) {
                 heartCount -= 1
@@ -440,8 +519,11 @@ class LevelActivity : BaseActivity() {
     private fun showNoHeartDialog() {
         AnswerDialog(this).showNoHeart(
             onReview = {
-                // todo 复习页还没做，先提示
-                Toast.makeText(this, "复习功能待开发", Toast.LENGTH_SHORT).show()
+                //跳转到确定复习页
+                val intent = Intent(this, GoReviewActivity::class.java)
+                startActivity(intent)
+              //  Toast.makeText(this, "复习功能待开发", Toast.LENGTH_SHORT).show()
+                finish()
             },
             onClose = {
                 finish()
