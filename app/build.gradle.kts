@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp) // 应用 KSP 插件，Room 靠它生成 Dao 实现
 }
 
 android {
@@ -42,4 +43,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     implementation("com.airbnb.android:lottie:6.6.0")
+
+    implementation(libs.androidx.room.runtime) // Room 运行时，提供 RoomDatabase、Dao 注解等
+    ksp(libs.androidx.room.compiler) // Room 编译器，通过 KSP 生成数据库实现代码
 }

@@ -11,6 +11,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MathGameMini">
+
         <activity
             android:name=".ui.LaunchActivity"
             android:exported="true"
@@ -41,5 +42,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
     </application>
+
+
 
 </manifest>

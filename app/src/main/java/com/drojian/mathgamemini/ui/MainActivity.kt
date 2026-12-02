@@ -86,7 +86,7 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
             //layoutInflater动态加载 xml 布局 inflate 就是给这个 xml 转化成view 对象
             val section = layoutInflater.inflate(
                 R.layout.view_chapter_section,//目标样式
-                container,  //目标位置
+                container,  //来承载这个View 的父布局
                 false//这个布局将来要放在哪个父容器里面。暂时不放就是 false
             )
 
