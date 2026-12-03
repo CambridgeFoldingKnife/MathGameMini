@@ -10,6 +10,7 @@ activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 ksp = "2.3.14" # KSP 版本，必须使用 2.3+ 才兼容 AGP 9 built-in Kotlin
 room = "2.8.5" # Room 数据库版本
+desugarJdkLibs = "2.1.5" # Java 8+ API 脱糖库版本
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -22,6 +23,7 @@ androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", ve
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" } # Room 运行时依赖
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" } # Room 注解处理器
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" } # java.time 等 API 脱糖库
 
 
 [plugins]

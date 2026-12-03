@@ -16,9 +16,15 @@ import androidx.activity.addCallback
 import com.drojian.mathgamemini.entity.AnswerDialog
 import com.drojian.mathgamemini.R
 import com.drojian.mathgamemini.base.BaseActivity
+import com.drojian.mathgamemini.entity.BlankType
 import com.drojian.mathgamemini.entity.Chapter
 import com.drojian.mathgamemini.entity.ChapterData
 import com.drojian.mathgamemini.entity.Level
+import com.drojian.mathgamemini.entity.MistakeRecord
+import com.drojian.mathgamemini.service.MistakeQuestionService
+import com.drojian.mathgamemini.service.impl.MistakeQuestionServiceImpl
+import com.drojian.mathgamemini.util.ReviewQuestionCalculator
+import java.time.LocalDateTime
 
 const val applesMaxNum = 3 //全局常量最多一行 3 个苹果
 
@@ -60,6 +66,9 @@ class LevelActivity : BaseActivity() {
     private var showingCorrect = false//是否已经显示过正确答案 标记位
     private var isShowGood = false//是否已经显示good动画
     private var contiuneYes = 0  //最大连续做对的题目数量连着答对 3和6会出来狗头 棒棒
+    private var reviewRecords = ArrayList<MistakeRecord>()//错题集合
+    private var isReviewMode = false // 当前是不是复习页儿
+    private var reviewCorrectCount = 0//复习中一次答对的题目数
 
 
     // 整个小关是否已经弹过第一次做错底部弹窗
@@ -77,6 +86,7 @@ class LevelActivity : BaseActivity() {
         //读取关卡配置
         levelId = intent.getIntExtra("level_id", 1)
         chapterId = intent.getIntExtra("chapter_id", 1)
+        isReviewMode = intent.getBooleanExtra("review_mode", false)
 
         val chapter = ChapterData.findChapterById(this, chapterId)
         if (chapter == null) {
@@ -111,8 +121,10 @@ class LevelActivity : BaseActivity() {
         leftNumber = findViewById(R.id.tv_left_num)
         rightNumber = findViewById(R.id.tv_right_num)
         answerText = findViewById(R.id.tv_answer)
+
         leftApples = findViewById(R.id.ll_apple_left)
         rightApples = findViewById(R.id.ll_apple_right)
+
         deleteButton = findViewById(R.id.iv_delete)
         checkButton = findViewById(R.id.btn_check)
         skipButton = findViewById(R.id.btn_skip)
@@ -153,7 +165,13 @@ class LevelActivity : BaseActivity() {
         heartCount = sp.getInt("hearts", 5)
 
         heartText.text = getString(R.string.heart_format, heartCount)//初始化爱心 5 个
-        newQuestions()
+        //判断是否是复习状态
+        if (isReviewMode) {
+            startReviewMode()
+        } else {
+            newQuestions()
+        }
+
 
 //======================退出本关卡逻辑===
         //  左上角关闭按钮弹出弹窗
@@ -223,12 +241,18 @@ class LevelActivity : BaseActivity() {
             }
         }
 
-    }
+    }//  onCreate结束
+
 
     /*
     处理题目答对的逻辑*/
     private fun handleCorrectAnswer() {
         isShowGood = true
+        //处理复习关卡逻辑：第一次答对才加爱心
+        if (isReviewMode&&wrongTimes==0){
+            reviewCorrectCount+=1
+        }
+        //连胜逻辑
         if (wrongTimes == 0)
             contiuneYes += 1
         else
@@ -249,7 +273,7 @@ class LevelActivity : BaseActivity() {
 
     }
 
-    /*==============展示狗头动画入场
+    /*==============展示连胜 狗头动画入场
     * */
     private fun showContiuneYesDog() {
         comboCorrectText.text = "太棒了！\n 连续答对 ${contiuneYes}道题 ！"
@@ -259,11 +283,11 @@ class LevelActivity : BaseActivity() {
         comboCorrectView.visibility = View.VISIBLE
 
         //设置动画 进场时间 消失时间等
-        comboCorrectView.alpha  = 1f  //不透明度是 1f = 全显示
-        comboCorrectView.translationX= 0f
-        comboCorrectView.translationY= 0f
+        comboCorrectView.alpha = 1f  //不透明度是 1f = 全显示
+        comboCorrectView.translationX = 0f
+        comboCorrectView.translationY = 0f
 
-       val dogimage = comboCorrectView.findViewById<ImageView>(R.id.iv_combo_dog)
+        val dogimage = comboCorrectView.findViewById<ImageView>(R.id.iv_combo_dog)
         dogimage.animate().cancel()//狗动画取消
         //获取屏幕宽度 让狗从屏幕左边画出来
         val screenWidth = resources.displayMetrics.widthPixels.toFloat()
@@ -285,14 +309,14 @@ class LevelActivity : BaseActivity() {
                 .alpha(1f)
                 .setDuration(1000)
                 .start()
-        },1000)
+        }, 1000)
         //3.气泡消失2s - 3s
         comboCorrectView.postDelayed({
             comboCorrectText.animate()
                 .alpha(0f)
                 .setDuration(1000)
                 .start()
-        },2000)
+        }, 2000)
 
         //4、狗消失 3s - 4s
         comboCorrectView.postDelayed({
@@ -303,12 +327,12 @@ class LevelActivity : BaseActivity() {
                 .withEndAction {
                     comboCorrectView.visibility = View.GONE
                     dogimage.translationX = 0f
-                    dogimage.alpha =1f
-                    comboCorrectText.translationX =0f
-                    comboCorrectView.alpha=1f
+                    dogimage.alpha = 1f
+                    comboCorrectText.translationX = 0f
+                    comboCorrectView.alpha = 1f
                 }
                 .start()
-        },3000)
+        }, 3000)
 
 
     }
@@ -355,6 +379,11 @@ class LevelActivity : BaseActivity() {
     * 用来生成最新的题目==============================================
     * */
     private fun newQuestions() {
+        if (isReviewMode){
+            showReviewQuestion()
+            return
+        }
+
         when (currentChapter.operation) {
             "add" -> creatAddQuestion()
             "sub" -> createSubQuestion()
@@ -374,6 +403,7 @@ class LevelActivity : BaseActivity() {
         progressText.setProgress(progress)
     }
 
+
     //加法题目
     private fun creatAddQuestion() {
         leftValue = Random.nextInt(0, maxNumber + 1)
@@ -392,17 +422,140 @@ class LevelActivity : BaseActivity() {
 
     }
 
+    /*
+    ====================== 复习页 设置======================
+    * */
+    private fun startReviewMode() {
+        val mistakeService = MistakeQuestionServiceImpl.getSingleInstance(this)
+        //查询出来之后 回调
+        mistakeService.queryMistakeQuestion { records ->
+            reviewRecords = ArrayList(records)
 
-    //刷新答案和按钮的显示=======================
+            //如果不足七道题 补
+            sevenQuestion()
+
+            //初始化新页面的属性
+            totalQuestions = reviewRecords.size
+            cunrrentQusetions = 1
+            reviewCorrectCount = 0
+            //加载进度条
+            progressText.setProgress(0f)
+
+            newQuestions()
+
+        }
+    }
+
+    //七道题
+    private fun sevenQuestion() {
+//           if错要写 while
+        //         if (reviewRecords.size>7){
+//             reviewRecords.take(7) //只要七个
+//         }
+
+        while (reviewRecords.size > 7) {
+            reviewRecords.removeAt(reviewRecords.size - 1)
+        }
+        if (reviewRecords.size >= 7) return
+
+        while (reviewRecords.size < 7) {
+            //补满七道题，就用本章节的题目 例如第二章就用第二章的
+            val currentChapter =
+                ChapterData.findChapterById(this, chapterId) ?: ChapterData.getChapterAll(this)[0]
+            val left: Int
+            val right: Int
+            if (currentChapter.operation == "sub") { //最多差是 0
+                left = Random.nextInt(0, currentChapter.maxNumber + 1)
+                right = Random.nextInt(0, left + 1)
+            } else {
+                left = Random.nextInt(0, currentChapter.maxNumber + 1)
+                right = Random.nextInt(0, currentChapter.maxNumber + 1)
+            }
+            val symbol = if (currentChapter.operation == "add") "+" else "-"
+            reviewRecords.add(
+                MistakeRecord(
+                    chapterId = currentChapter.id,
+                    levelId = 1,
+                    leftNum = left,
+                    rightNum = right,
+                    symbol = symbol,
+                    emptyPosition = BlankType.result.name,
+                    mistakeCount = 1,
+                    lastMistakeTime = System.currentTimeMillis()
+
+                )
+            )
+        }
+    }
+//计算一下复习页的最大答案长度---制裁一下用户，操作数的长度和答案长度不一样。
+    private fun reviewQuestionMaxLength(): Int{
+        var maxLength = -1
+        for (record in reviewRecords){
+            val  maxValue = maxOf(
+                record.leftNum,
+                record.rightNum,
+                ReviewQuestionCalculator.resultOfEqualRight(record)
+            )
+            if (maxValue.toString().length > maxLength){
+                maxLength = maxValue.toString().length
+            }
+        }
+             return maxLength
+    }
+
+    //展示当前的复习题
+    private fun showReviewQuestion(){
+        val record = reviewRecords[cunrrentQusetions-1] //获取当前小关第一道题，就是列表中第几个数据一一对应
+        leftValue = record.leftNum
+        rightValue =record.rightNum
+
+        //这是当前空位的答案
+        correctAnswer = ReviewQuestionCalculator.resultOfBlankType(record)
+
+        operatorText.text = record.symbol
+
+        leftApples.visibility = View.INVISIBLE
+        rightApples.visibility = View.INVISIBLE
+
+        answer =""
+        wrongTimes =0
+        showingCorrect =false
+
+        updateAnswerView()//刷新一个页面
+        //进度栏
+        progressText.setProgress((cunrrentQusetions-1).toFloat()/totalQuestions)
+
+
+    }
+
+
+    //刷新答案和按钮的显示：分普通关卡和复习关卡=======================
     private fun updateAnswerView() {
-        //如果每填就是？
+        if (isReviewMode){//是复习关卡
+            if(reviewRecords.isNotEmpty()){
+                val record = reviewRecords[cunrrentQusetions-1]
+                leftNumber.text = ReviewQuestionCalculator.leftText(record,answer)
+                rightNumber.text = ReviewQuestionCalculator.rightText(record,answer)
+
+            }else{
+                 answerText.text = "?"
+            }
+
+        }else{//普通关卡
+            if (answer.isEmpty()){
+                answerText.text = "?"
+            }else{
+                answerText.text = answer
+            }
+        }
+
+        //按键的显示逻辑都是一样的
         if (answer.isEmpty()) {
-            answerText.text = "?"
             deleteButton.visibility = View.INVISIBLE
             skipButton.visibility = View.INVISIBLE
             checkButton.visibility = View.INVISIBLE
         } else {
-            answerText.text = answer
+
             deleteButton.visibility = View.VISIBLE
             skipButton.visibility = View.VISIBLE
             checkButton.visibility = View.VISIBLE
@@ -411,7 +564,22 @@ class LevelActivity : BaseActivity() {
 
 
     //错误判断:第一次错或者第二次错
-    private fun handleWrongAnswer() {
+    private fun handleWrongAnswer() { //走到这儿一定是错了
+        if (isReviewMode){
+            if (wrongTimes==0){  //复习题第一次错
+                wrongTimes=1
+                answer =""            //答案重置
+                updateAnswerView() //刷新布局页
+            }else{
+                wrongTimes =2
+                showingCorrect =true
+                showCorrectAnswerDialog()
+                answer = ""
+                updateAnswerView()
+            }
+            return
+        }
+        //其他普通关卡逻辑
         if (wrongTimes == 0) {//第一次答题错
             contiuneYes = 0 //清空连胜数量
             wrongTimes = 1
@@ -420,7 +588,22 @@ class LevelActivity : BaseActivity() {
                 saveHearCount()  //扣心之后把心的数量保存下来
                 heartText.text = getString(R.string.heart_format, heartCount)
             }
-            // 整个小关第一次做错：弹底部鼓励弹窗
+            //一道题错一次  注入 service 对象， 添加错题记录
+            val mistakeQuestionService: MistakeQuestionService =
+                MistakeQuestionServiceImpl.getSingleInstance(this)
+            mistakeQuestionService.addMistakeQuestion(
+                MistakeRecord(
+                    chapterId = chapterId,
+                    levelId = levelId,
+                    leftNum = leftValue,
+                    rightNum = rightValue,
+                    symbol = operatorText.text.toString(),
+                    emptyPosition = BlankType.result.name,
+                    mistakeCount = 1,
+                    lastMistakeTime = System.currentTimeMillis()
+                )
+            )
+            // 整个小关（七道题）里 第一次做错：弹底部鼓励弹窗
             if (!hasShownFirstWrongTip) {
                 hasShownFirstWrongTip = true
                 AnswerDialog(this).showFirstWrong()
@@ -429,7 +612,7 @@ class LevelActivity : BaseActivity() {
             }
             answer = ""
             updateAnswerView()
-        } else {//第二次错
+        } else {   //一道题的第二次错
             wrongTimes = 2
             showingCorrect = true
             //弹正确答案
@@ -474,9 +657,27 @@ class LevelActivity : BaseActivity() {
 
     }
 
-    /*进入下一题
+    /*进入下一题逻辑
     * */
     private fun goNextQuestion() {
+        //判断是否复习页
+        if (isReviewMode){
+            //todo:加爱心逻辑后面再写
+            if (cunrrentQusetions >= totalQuestions){
+                Toast.makeText(
+                    this,
+                    "复习完成，答对 ${reviewCorrectCount} 道",
+                    Toast.LENGTH_SHORT
+                ).show()
+                finish()
+                return
+            }
+
+            cunrrentQusetions+=1
+            newQuestions()
+            return
+        }
+
         if (heartCount <= 0) {
             showNoHeartDialog()
             return
@@ -521,8 +722,10 @@ class LevelActivity : BaseActivity() {
             onReview = {
                 //跳转到确定复习页
                 val intent = Intent(this, GoReviewActivity::class.java)
+                intent.putExtra("chapter_id",chapterId)
+                intent.putExtra("level_id",levelId)
                 startActivity(intent)
-              //  Toast.makeText(this, "复习功能待开发", Toast.LENGTH_SHORT).show()
+                //  Toast.makeText(this, "复习功能待开发", Toast.LENGTH_SHORT).show()
                 finish()
             },
             onClose = {
@@ -629,7 +832,7 @@ class LevelActivity : BaseActivity() {
             .start()
 
     }
-    /*    进阶版  有放大和淡出效果
+    /*   todo： 动画进阶版  有放大和淡出效果 后续熟悉理解
     private fun showingGood() {
         val root = findViewById<ViewGroup>(android.R.id.content)
         val image = ImageView(this)

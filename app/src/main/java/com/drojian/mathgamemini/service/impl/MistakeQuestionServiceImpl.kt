@@ -5,17 +5,19 @@ import android.os.Handler
 import android.os.Looper
 import com.drojian.mathgamemini.data.local.MathGameDatabase
 import com.drojian.mathgamemini.entity.MistakeRecord
+import com.drojian.mathgamemini.service.MistakeQuestionService
 import java.util.concurrent.Executors
 
-class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQuestionService{
+class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQuestionService {
 
     //获取 mapper
     private val mistakeQuestionDao = MathGameDatabase.getDatabaseInstance(context).mistakeQuestionDao()
 
-    //Executors构造器创建一个单线程
+    //用Executors构造器创建一个单线程
     private val worker = Executors.newSingleThreadExecutor()
 
     //创建主线程
+    //andorid 中所有的关于ui 的操作和刷新都必须放在主线程中  否则会崩溃报错：CalledFromWrongThreadException
     private val mainHandle = Handler(Looper.getMainLooper())
 
   /*
@@ -23,8 +25,6 @@ class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQ
   * */
     override fun addMistakeQuestion(record: MistakeRecord) {
         worker.execute {
-
-
         //先查数据库是否已经有这道题
         val old = mistakeQuestionDao.findByQuestion(
             record.chapterId,
@@ -45,7 +45,7 @@ class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQ
           )
           mistakeQuestionDao.insertMistake(newRecord)
       }else{//不是第一次错  修改次数和时间
-          mistakeQuestionDao.updataMistake(
+          mistakeQuestionDao.updateMistake(
               old.copy(
                   mistakeCount = old.mistakeCount +1,
                   lastMistakeTime = now
@@ -58,10 +58,11 @@ class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQ
 
 
     /*
-    查询全部错题的实现类
+     查询全部错题的实现类
      这里的这种形式：onResult: (List<MistakeRecord>) -> Unit
-     意思是这个方法的入参是一个函数，
-     而这个参数函数
+     意思是这个方法入参是一个函数，    类似：   （）->（）  意思就是入参和返回都不需要
+                                          （）-> string   返回值是一个 string  入参不需要
+     而这个参数函数：
             方法名：onResult
             入参：List<MistakeRecord>
             返回值：是 void 的
@@ -79,9 +80,9 @@ class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQ
                                      tipsText.text = "当前错题：${records.size} 道"
                                      这里面的{records->} 就是实现类回调函数 onResult
 
-                                     这里也可以显示传递函数参数
-                                      private fun showMistakes(records: List<MistakeRecord>)
-                                      然后函数引用处扔进去： mistakeService.queryMistakeQuestions(::showMistakes)
+                                  ps： 这里也可以显示传递函数参数
+                                      定义个：private fun showMistakes(records: List<MistakeRecord>)
+                                      然后在函数引用处扔进去： mistakeService.queryMistakeQuestions(::showMistakes)
      */
     override fun queryMistakeQuestion(onResult: (List<MistakeRecord>) -> Unit) {
         worker.execute {
@@ -93,17 +94,17 @@ class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQ
     }
 
     //service单例
-    // 单例模式
     companion object {
 
         @Volatile
-        private var instance: MistakeQuestionService?= null
+        private var instance: MistakeQuestionService? = null
+        //这里的 context 是 app 想操作系统交流的桥梁，通过它回去系统底层的权限：网络、数据库、文件。。。。
 
         fun getSingleInstance(context: Context): MistakeQuestionService{
             if(instance==null){
                 synchronized(this){
                     if (instance==null)
-                        instance= MistakeQuestionServiceImpl(context.applicationContext)
+                        instance= MistakeQuestionServiceImpl(context.applicationContext) //将 context 强制设置为应用级别的 context 避免内存泄露
                 }
             }
             return instance!! //加断言 一定不为空

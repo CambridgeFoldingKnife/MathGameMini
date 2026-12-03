@@ -33,7 +33,7 @@ public interface MistakeQuestionDao {
 
     //更新题目
     @Update
-    void updataMistake(MistakeRecord record);
+    void updateMistake(MistakeRecord record);
 
     //查询全部错题  时间降序排序
     @Query("select* from mistake_book order by last_mistake_time desc")

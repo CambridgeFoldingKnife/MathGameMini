@@ -1,4 +1,4 @@
-package com.drojian.mathgamemini.service.impl
+package com.drojian.mathgamemini.service
 
 import com.drojian.mathgamemini.entity.MistakeRecord
 

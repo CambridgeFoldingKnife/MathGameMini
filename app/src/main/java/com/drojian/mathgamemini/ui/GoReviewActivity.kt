@@ -1,5 +1,6 @@
 package com.drojian.mathgamemini.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -24,14 +25,20 @@ class GoReviewActivity : BaseActivity(){
         startButton = findViewById(R.id.tv_review_start)
         cancel = findViewById(R.id.tv_review_cancel)
         startButton.setOnClickListener {
-            //todo:复习关卡跳转待做
-            Toast.makeText(this, "无法进入复习关卡，待做", Toast.LENGTH_SHORT).show()
+           // Toast.makeText(this, "无法进入复习关卡，待做", Toast.LENGTH_SHORT).show()
+           //告诉 levelactivity 开启复习关卡了
+            val reviewIntent = Intent(this, LevelActivity::class.java)
+            reviewIntent.putExtra("review_mode", true)
+
+            reviewIntent.putExtra("chapter_id",intent.getIntExtra("chapter_id", 1))
+            reviewIntent.putExtra("level_id",intent.getIntExtra("level_id", 1))
+
+           startActivity(reviewIntent)
+            finish()//关闭复习入口页面
         }
         cancel.setOnClickListener {
            finish()
         }
-
-
 
     }
 

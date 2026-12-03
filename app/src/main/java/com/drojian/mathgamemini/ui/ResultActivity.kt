@@ -26,10 +26,7 @@ class ResultActivity : BaseActivity(){
         chapterId = intent.getIntExtra("chapter_id",1)
         var nextButton = findViewById<TextView>(R.id.btn_next_level)
         var okButton = findViewById<TextView>(R.id.btn_ok)
-     /*   if(levelId>=5){
-            nextButton.setOnClickListener {
-                Toast.makeText(this,"下一关按钮！", Toast.LENGTH_SHORT).show()
-            }*/
+
 
 
         /*点击之后开启下一关  存一下当前关卡
