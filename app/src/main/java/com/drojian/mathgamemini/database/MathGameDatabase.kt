@@ -10,7 +10,7 @@ import com.drojian.mathgamemini.entity.MistakeRecord
 // 应用数据库
 @Database(
     entities = [MistakeRecord::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class MathGameDatabase : RoomDatabase() {
@@ -18,7 +18,7 @@ abstract class MathGameDatabase : RoomDatabase() {
     // 获取错题 dto
     abstract fun mistakeQuestionDao():  MistakeQuestionDao
 
-    companion object { //静态 单例
+    companion object {
         @Volatile
         private var database: MathGameDatabase? = null //私有构造
 
@@ -33,7 +33,8 @@ abstract class MathGameDatabase : RoomDatabase() {
                             context.applicationContext,
                             MathGameDatabase::class.java,
                             "mathgame_mistakes.db"
-                        ).build()
+                        ).fallbackToDestructiveMigration(dropAllTables = true) //调试时候，全部删除重建
+                            .build()
 
                     }
                 }

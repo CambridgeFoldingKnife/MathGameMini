@@ -536,8 +536,9 @@ class LevelActivity : BaseActivity() {
                 val record = reviewRecords[cunrrentQusetions-1]
                 leftNumber.text = ReviewQuestionCalculator.leftText(record,answer)
                 rightNumber.text = ReviewQuestionCalculator.rightText(record,answer)
+                answerText.text = ReviewQuestionCalculator.resultText(record,answer)
 
-            }else{
+            }else{  //用户没填答案
                  answerText.text = "?"
             }
 
@@ -565,10 +566,12 @@ class LevelActivity : BaseActivity() {
 
     //错误判断:第一次错或者第二次错
     private fun handleWrongAnswer() { //走到这儿一定是错了
+        //复习关卡的错题逻辑
         if (isReviewMode){
             if (wrongTimes==0){  //复习题第一次错
                 wrongTimes=1
                 answer =""            //答案重置
+                showWrongTip()
                 updateAnswerView() //刷新布局页
             }else{
                 wrongTimes =2
@@ -579,6 +582,7 @@ class LevelActivity : BaseActivity() {
             }
             return
         }
+
         //其他普通关卡逻辑
         if (wrongTimes == 0) {//第一次答题错
             contiuneYes = 0 //清空连胜数量
@@ -832,6 +836,7 @@ class LevelActivity : BaseActivity() {
             .start()
 
     }
+
     /*   todo： 动画进阶版  有放大和淡出效果 后续熟悉理解
     private fun showingGood() {
         val root = findViewById<ViewGroup>(android.R.id.content)
@@ -870,5 +875,13 @@ class LevelActivity : BaseActivity() {
 
     }*/
 
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+
+        outState.putInt("question_id", 100)
+
+        outState.putString("answer", "B")
+    }
 
 }

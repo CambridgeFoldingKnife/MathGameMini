@@ -35,7 +35,7 @@ class AnswerDialog(private val activity: Activity) {
         )
     }
 /*拼接字符串
-里面有安心图片儿，需要拼接一下文字加图片
+里面有爱心图片儿，需要拼接一下文字加图片
 * */
     private fun getFirstWrongMessage(): CharSequence {
         // 生成第一次做错的弹窗文字，把 [heart] 换成爱心图片
@@ -55,7 +55,7 @@ class AnswerDialog(private val activity: Activity) {
     val heartSize = activity.resources.getDimensionPixelSize(R.dimen.dp_24)
     heartImage.setBounds(0,0,heartSize,heartSize)
 
-    //图片替换占位符
+    //图片替换占位符  显示苹果图片
     val heartSpan = ImageSpan(heartImage)
     showText.setSpan(
         heartSpan,
@@ -66,6 +66,8 @@ class AnswerDialog(private val activity: Activity) {
     return showText
 
     }
+
+
 
     // 第二次做错：显示正确答案
     fun showCorrectAnswer(answer: Int, onContinue: () -> Unit) {

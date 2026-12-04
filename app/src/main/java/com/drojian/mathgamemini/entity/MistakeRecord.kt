@@ -15,13 +15,12 @@ import java.time.LocalDateTime
         Index( //建唯一索引
             value =[
                 "chapter_id",
-                "level_id",
                 "left_num",
                 "right_num",
                 "symbol",
                 "empty_position"
             ],
-            unique = true//当着六个字段完全一样意味是一道到错题
+            unique = true//当着六个字段完全一样意味是一道到错题  唯一索引
         )
     ]
 )

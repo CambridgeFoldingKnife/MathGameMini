@@ -16,7 +16,6 @@ public interface MistakeQuestionDao {
     @Query(
             "select * from mistake_book " +
             "where chapter_id = :chapterId " +
-            "and level_id = :levelId " +
             "and left_num = :leftNum " +
             "and right_num = :rightNum " +
             "and symbol = :symbol " +
@@ -24,7 +23,6 @@ public interface MistakeQuestionDao {
             "limit 1" )
     MistakeRecord findByQuestion(
             int chapterId,
-            int levelId,
             int leftNum,
             int rightNum,
             String symbol,

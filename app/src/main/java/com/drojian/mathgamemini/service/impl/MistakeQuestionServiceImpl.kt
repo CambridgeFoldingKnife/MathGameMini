@@ -13,7 +13,7 @@ class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQ
     //获取 mapper
     private val mistakeQuestionDao = MathGameDatabase.getDatabaseInstance(context).mistakeQuestionDao()
 
-    //用Executors构造器创建一个单线程
+    //用Executors构造器创建一个单线程   非 ui 操作都不能在主线程中操作
     private val worker = Executors.newSingleThreadExecutor()
 
     //创建主线程
@@ -28,27 +28,26 @@ class MistakeQuestionServiceImpl private constructor(context: Context): MistakeQ
         //先查数据库是否已经有这道题
         val old = mistakeQuestionDao.findByQuestion(
             record.chapterId,
-            record.levelId,
             record.leftNum,
             record.rightNum,
             record.symbol,
             record.emptyPosition
         )
-      val now = System.currentTimeMillis()
+
       if (old ==null){ //没有记录过
           //插入数据
           val newRecord : MistakeRecord = record.copy(
               //设置新字段，不设置的就复制老数据
               recordId =0,//记录自增
               mistakeCount = 1,//第一次错就是 1
-              lastMistakeTime = now
+              lastMistakeTime = System.currentTimeMillis()
           )
           mistakeQuestionDao.insertMistake(newRecord)
       }else{//不是第一次错  修改次数和时间
           mistakeQuestionDao.updateMistake(
               old.copy(
                   mistakeCount = old.mistakeCount +1,
-                  lastMistakeTime = now
+                  lastMistakeTime = System.currentTimeMillis()
               )
           )
       }
