@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings.Global.putInt
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -11,6 +12,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.drojian.mathgamemini.R
+import androidx.core.content.edit
 
 //启动页，点击开始后跳转
 class LaunchActivity : AppCompatActivity() {
@@ -86,15 +88,14 @@ class LaunchActivity : AppCompatActivity() {
     private fun startDotRun(){
         currentDot = 0
         showDot(currentDot)
-        //重置一个空的队列，防止重复启动 多个延迟队列叠加。可能点出现加速现象。
-        //null：不按token过滤，全部取消
-        handle.removeCallbacksAndMessages(null)
+        //重置一个空的队列，防止重复启动 多个延迟队列叠加。修复：点加速现象。
+        handle.removeCallbacksAndMessages(null)    //null：全部取消
         handle.postDelayed({showNextDot()},300L)
     }
     //展示当前点
     private fun showDot(index : Int){
         for (i in 0 until dots.size){
-            dots[i].alpha = 0.3f     //刚开始三个带你都是不透明度0.3
+            dots[i].alpha = 0.3f     //刚开始三个点都是不透明度0.3
         }
         dots[index].alpha = 1f  //当前点最终不透明度 1
     }
@@ -116,7 +117,12 @@ class LaunchActivity : AppCompatActivity() {
         isJumped =true
         val sp = getSharedPreferences("math_game", MODE_PRIVATE)
         val openTimes = sp.getInt("open_times",0)
-        sp.edit().putInt("open_times",openTimes+1).apply()
+        //这样写不会忘记 apply 推荐写法
+        sp.edit{
+            putInt("open_times",openTimes+1)
+        }
+
+        //sp.edit().putInt("open_times",openTimes+1).apply()
 
         startActivity(Intent(this, MainActivity::class.java))
         finish()

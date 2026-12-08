@@ -52,7 +52,8 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
         }
 
         setting.setOnClickListener {
-            Toast.makeText(this, R.string.tab_setting_todo, Toast.LENGTH_SHORT).show()
+           val intent = Intent(this, SettingActivity::class.java)
+            startActivity(intent)
         }
 
     }
@@ -67,7 +68,7 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
 
         var totalCrown = 0
 
-        val chapters = ChapterData.getChapterAll(this) //this 极速当前这个 activity 页面
+        val chapters = ChapterData.getChapterAll(this) //this ：当前这个 activity 页面
 
         //遍历章节
         for (chapter in chapters) {
@@ -80,7 +81,7 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
                 0    //因为LevelAdapter 定义的是根据 openLevel 判断关卡是否可以挑战
             }
 
-            if (openLevel > 1)   totalCrown += openLevel - 1
+            if (openLevel > 1) totalCrown += openLevel - 1
 
             //2、加载布局：重点！！！！
             //layoutInflater动态加载 xml 布局 inflate 就是给这个 xml 转化成view 对象
@@ -98,7 +99,7 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
             val chapterFlag = section.findViewById<ImageView>(R.id.iv_chapter_flag)
             // 根据章节 id 设置旗子图标 绿的红的都有
             chapterFlag.setImageResource(
-                if (chapter.id==1){
+                if (chapter.id == 1) {
                     R.drawable.vector_ic_math_set_on_1
                 } else {
                     R.drawable.vector_ic_math_set_on_2
@@ -126,7 +127,7 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
                 this            //把当前的 activity 传给 adapter
             )
             //3、定义的章节布局放入 activity_main 的 ll_chapters 容器里
-            //addview 关键 api 像某个容器中添加布局
+            //addview 关键 api ：向某个容器中添加布局
             container.addView(section)
 
         } //------for 循环结束
@@ -138,39 +139,39 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
     //保存的逻辑在关卡页面 通过了保存一下当前章节的小关数量
     private fun getChapterOpenLevel(chapterId: Int): Int {
         val key = "passed_level_chapter_${chapterId}"
-        val sp =getSharedPreferences("math_game",MODE_PRIVATE)
-        return sp.getInt(key,1)
+        val sp = getSharedPreferences("math_game", MODE_PRIVATE)
+        return sp.getInt(key, 1)
     }
 
     //
     /* 判断某一章是否能解锁：
    1、看上一章是否解锁。
-   2、解锁了看上一站的小关的通关数 是否大于定义的关卡数。
+   2、解锁了看上一站的小关的通关数 是否大于设定的关卡数，＞了说明 ok。
     * */
-    private fun isChapterUnLocked(chapterId: Int): Boolean{
+    private fun isChapterUnLocked(chapterId: Int): Boolean {
         //第一章默认解锁 true
-        if (chapterId==1) return true
+        if (chapterId == 1) return true
         //上一章节是否已经解锁：看能不能找到这个章节就行
-        val preChapter = ChapterData.findChapterById(this,chapterId-1)?:return false
+        val preChapter = ChapterData.findChapterById(this, chapterId - 1) ?: return false
         //上一章解锁的小关卡的进度
-        val preOpenLevel =getChapterOpenLevel(preChapter.id)
+        val preOpenLevel = getChapterOpenLevel(preChapter.id)
         // 上一章全部完成，下一章才解锁
-       return  preOpenLevel > preChapter.levelCount
+        return preOpenLevel > preChapter.levelCount
 
     }
 
 
-
     //=======================点击打开关卡=======================================
-    override fun onLevelClick(chapterId: Int,level: Level) {
+    //从 onBindViewHolder 上面的事件监听器得到数据。
+    override fun onLevelClick(chapterId: Int, level: Level) {
         //1.先判断本章是否解锁
-        if (!isChapterUnLocked(chapterId)){
+        if (!isChapterUnLocked(chapterId)) {
             Toast.makeText(this, "先完成上一章", Toast.LENGTH_SHORT).show()
             return
         }
         //判断本章该关卡是否解锁
         val openLevel = getChapterOpenLevel(chapterId)
-        if (level.id > openLevel){//点击的这一关虽然章节解锁了但是 关卡没解锁。
+        if (level.id > openLevel) {//点击的这一关虽然章节解锁了但是 关卡没解锁。
             Toast.makeText(this, R.string.level_locked_tip, Toast.LENGTH_SHORT).show()
             return
         }
@@ -194,11 +195,11 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
         AnswerDialog(this).showNoHeart(
             onReview = {//跳转复习页面集训复习
                 startActivity(Intent(this, GoReviewActivity::class.java))
-             /*这里不能提前 finish
-             mainActivity->没爱心了->走弹窗-> 点击进 GoReviewActivity 页面 如果 finish 了mainActivity 就没了。
-             然后在 GoReviewActivity 点击取消再 finish 退出GoReviewActivity，那么栈空间没有 activity 闪退回桌面
-             * */
-            // finish()
+                /*这里不能提前 finish
+                mainActivity->没爱心了->走弹窗-> 点击进 GoReviewActivity 页面 如果 finish 了mainActivity 就没了。
+                然后在 GoReviewActivity 点击取消再 finish 退出GoReviewActivity，那么栈空间没有 activity 闪退回桌面
+                * */
+                // finish()
 //                Toast.makeText(this, "复习页还没做，占个位置", Toast.LENGTH_SHORT).show()
             },
             onClose = {

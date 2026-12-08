@@ -32,25 +32,26 @@ abstract class BaseActivity : AppCompatActivity() {
             //Type.systemBars() 表示获取系统栏类型的信息。
             //这些信息有：状态栏、导航栏、标题栏系统栏等等
             /*   手机系统会返回
-            bars.top    80
-            bars.bottom  100
+            bars.top    80                      踩坑大 bug：！！！！
+            bars.bottom  0    全面屏手机 底部导航栏高度是 0 ，在约束布局中直接就等于 match——parent 了直接撑满屏幕 白屏
             bars.left     0
             bars.right     0
             * */
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-
-            topSpace.layoutParams.height = bars.top//修改高度
+            var topHeight = bars.top
+            if (topHeight <= 0) topHeight = 1
+            topSpace.layoutParams.height = topHeight//修改高度
             topSpace.requestLayout() //requestLayout 通知这个 view 的布局参数发生变化
 
-            bottomSpace.layoutParams.height = bars.bottom
+            var bottomHeight = bars.bottom
+            if (bottomHeight <= 0) {
+                bottomHeight = 1
+            }
+            bottomSpace.layoutParams.height = bottomHeight
             bottomSpace.requestLayout()
             insets     //这里返回 inset  它是一个装着边缘信息的对象类型：WindowInsetsCompat
         }
-
-
-
     }
-
 
 
 }

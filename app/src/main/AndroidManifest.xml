@@ -41,6 +41,13 @@
             android:name=".ui.GoReviewActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.SettingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+
     </application>
 
 

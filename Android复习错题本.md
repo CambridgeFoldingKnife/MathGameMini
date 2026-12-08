@@ -47,14 +47,13 @@
 
 ## 三、数据层
 
-### 6. 错题表的去重粒度 —— 设计问题，讨论中
-- 现状：`MistakeRecord` 的唯一索引包含 `chapterId` + `levelId` + 题目内容，同一道题在不同关卡错会存成两条，`mistakeCount` 统计不出总次数。
-- 三个方案：
-  1. 按关卡复习：保持现状，复习页按 levelId 查，讲清楚"以关卡为单位组织错题"。
-  2. 按知识点复习（推荐）：唯一索引改成 `chapterId + 题目内容`，去掉 levelId；levelId 留作普通字段记"最近在哪关错的"；按 `mistakeCount` 降序、`lastMistakeTime` 降序排。
-  3. 两级表：错题明细 + 每章错误计数，工作量翻倍，暂不做。
-- 注意：改索引要升数据库版本号，开发期可用 `fallbackToDestructiveMigration()` 清库重建，正式项目要写 Migration。
-- 待办：用户选定方案后动手改。
+### 6. 错题表的去重粒度 —— 已核实，口述记错
+- 正确现状（2026-12-07 查 `MistakeRecord.kt` 确认）：唯一索引是 `chapter_id + left_num + right_num + symbol + empty_position`，**不含 `level_id`**。
+  - 同一道题跨关卡错只留一条，`mistakeCount` 累加，这个设计是对的。
+- 真正的问题：`MistakeQuestionServiceImpl` 更新时执行 `old.copy(mistakeCount + 1, lastMistakeTime = now)`，`levelId` 沿用旧值，所以它表示"**首次**错误所在关卡"，不是"最近一次"。
+  - 想让 `levelId` 表示最近一次，update 时要一并写新的 `levelId`。
+- 答辩说法：错题按"同章节同算式同挖空"去重，`levelId` 记录首次错误关卡。
+- 备注：此前按用户口述记的"索引含 levelId、跨关卡存两条"是错的，已作废。
 
 ## 四、RecyclerView
 
@@ -189,6 +188,48 @@
 - ConstraintLayout（0dp、bias、percent、ratio、chain）：约 6 分
 - drawable 与资源引用（shape/selector/ripple、@font、srcCompat）：约 5 分
 - 短板：资源怎么组织、文字排版细节（ellipsize、includeFontPadding、inputType）
+
+## 九、与参考项目 MathGame-run 的 XML 差距
+
+### 27. autoSize 三件套 —— 不知道
+- `app:autoSizeTextType="uniform"` 打开自适应字号，在 `autoSizeMinTextSize` 与 `autoSizeMaxTextSize` 之间自动选一个能塞进控件的字号。
+- 适用：容器尺寸固定、文字长度不固定（按钮、关卡标题、多语言）。
+- 参考项目用了 76 次，本项目写死 textSize，字长会被截断。
+- 一句话记牢：容器固定、文字不定，用 autoSize。
+
+### 28. layout_constraintVertical_weight —— 半对（误以为是 0~1 比例）
+- 是权重比值，和 LinearLayout 的 layout_weight 同类，不是 0~1 的比例。
+- 前提：控件处于垂直链中，且高度写 `0dp`。weight 1 和 2 即按 1:2 分剩余高度。
+- 一句话记牢：weight 是比值，0~1 的叫 percent / bias。
+
+### 29. Guideline 与 layout_constraintGuide_percent —— 不知道
+- Guideline 是不显示、不占空间的辅助线，只给别的控件当锚点。
+- `layout_constraintGuide_percent="0.3"` 表示位于父容器 30% 处（竖向 Guideline 按宽度算）。
+- 一句话记牢：按比例定位，用 Guideline，不写死 dp。
+
+### 30. constraint_referenced_ids / Barrier / Group —— 不知道
+- 写在 Barrier 或 Group 上，填写一组控件 id（逗号分隔）。
+- Barrier：把一组控件最靠外的边变成虚拟边界，供其他控件约束，适合文字长度不定的避让。
+- Group：批量控制可见性，改一个 Group 的 visibility，组内控件一起变。
+- 一句话记牢：Barrier 管边界，Group 管批量显示。
+
+### 31. layout_goneMarginStart —— 不知道
+- 普通 margin 是约束目标存在时的距离；目标被设为 `GONE` 时，改用 goneMargin。
+- 典型：错误提示 GONE 时，下面的输入框不要空出一大块。
+- 一句话记牢：对方消失，就换 goneMargin。
+
+### 32. android:lines 与 maxLines —— 不知道
+- `maxLines="2"`：最多两行，只有一行时只占一行高度。
+- `lines="2"`：固定占两行高度，即使只有一行字也留两行位置。
+- 需要高度整齐、不跳动时用 lines；只防文字过长用 maxLines。
+- 一句话记牢：maxLines 是上限，lines 是固定高度。
+
+### 33. RelativeLayout 四条规则 —— 不知道
+- `layout_below`：在目标下方 → 约束 `top_toBottomOf`
+- `layout_toStartOf`：在目标起始边外侧 → 约束 `end_toStartOf`
+- `layout_alignParentEnd`：贴父容器末端 → 约束 `end_toEndOf="parent"`
+- `layout_centerVertical`：父容器垂直居中 → 上下都约束到 parent，bias 0.5
+- 一句话记牢：规则式 RelativeLayout 与约束式 ConstraintLayout 能一一对应。
 
 ## 待补
 

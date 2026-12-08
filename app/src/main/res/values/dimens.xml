@@ -21,6 +21,14 @@
     <dimen name="dp_120">120dp</dimen>
 
 
+    <dimen name="dp_11">8.25dp</dimen>
+    <dimen name="dp_13">9.75dp</dimen>
+    <dimen name="dp_14">10.50dp</dimen>
+    <dimen name="dp_15">11.25dp</dimen>
+    <dimen name="dp_18">13.50dp</dimen>
+    <dimen name="dp_22">16.50dp</dimen>
+    <dimen name="dp_75">56.25dp</dimen>
+
     <dimen name="sp_12">12sp</dimen>
     <dimen name="sp_14">14sp</dimen>
     <dimen name="sp_16">16sp</dimen>

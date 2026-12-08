@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/home_bg">
+
+    <View
+        android:id="@+id/setting_top_space"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/white"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView
+        android:id="@+id/tv_setting_tile"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_80"
+        android:text="@string/tab_setting"
+        android:textSize="@dimen/sp_24"
+        android:paddingStart="@dimen/dp_16"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:fontFamily="@font/font_num"
+        app:layout_constraintTop_toBottomOf="@+id/setting_top_space"
+        app:layout_constraintTop_toTopOf="parent"
+        android:gravity="center|start"/>
+
+
+    <!--音效-->
+    <LinearLayout
+        android:id="@+id/ll_music"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@+id/tv_setting_tile"
+        android:paddingStart="@dimen/dp_32"
+        android:paddingEnd="@dimen/dp_32"
+        android:paddingTop="@dimen/dp_13"
+        android:paddingBottom="@dimen/dp_13"
+        android:background="@drawable/shape_bg_setting_item"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/iv_sound"
+            android:layout_width="@dimen/dp_32"
+            android:layout_height="@dimen/dp_32"
+            android:src="@drawable/vector_ic_setting_sound_effects" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/dp_14"
+            android:text="音效"
+            android:textColor="@color/black"
+            android:textSize="@dimen/sp_16"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/sc_sound"
+            android:layout_width="44dp"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:clickable="false"
+            android:focusable="false"
+            app:thumbTint="@color/switch_thumb_tint"
+            app:trackTint="@color/switch_track_tint"
+            />
+
+    </LinearLayout>
+
+
+<!--    提醒-->
+<LinearLayout
+    android:id="@+id/ll_tips"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    app:layout_constraintTop_toBottomOf="@+id/ll_music"
+    android:minHeight="70dp"
+    android:paddingStart="@dimen/dp_32"
+    android:paddingEnd="@dimen/dp_32"
+    android:paddingTop="@dimen/dp_13"
+    android:paddingBottom="@dimen/dp_13"
+    android:background="@drawable/shape_bg_setting_item"
+    android:clickable="true"
+    android:focusable="true">
+
+    <ImageView
+        android:layout_width="@dimen/dp_32"
+        android:layout_height="@dimen/dp_32"
+        android:src="@drawable/vector_ic_setting_reminder"/>
+
+    <TextView
+        android:id="@+id/tv_setting_remind"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:textSize="@dimen/sp_16"
+        android:text="提醒"
+        android:layout_weight="1"
+        android:textStyle="bold"
+        android:layout_marginStart="@dimen/dp_14"
+        android:fontFamily="@font/font_num"/>
+
+</LinearLayout>
+
+
+
+    <!--语言设置-->
+    <LinearLayout
+        android:id="@+id/ll_lauguages"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@+id/ll_tips"
+        android:minHeight="70dp"
+        android:paddingStart="@dimen/dp_32"
+        android:paddingEnd="@dimen/dp_32"
+        android:paddingTop="@dimen/dp_13"
+        android:paddingBottom="@dimen/dp_13"
+        android:background="@drawable/shape_bg_setting_item"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="@dimen/dp_32"
+            android:layout_height="@dimen/dp_32"
+            android:src="@drawable/vector_ic_setting_language" />
+
+        <TextView
+            android:id="@+id/tv_setting_lauguage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/dp_14"
+            android:text="语言选项"
+            android:textColor="@color/black"
+            android:textSize="@dimen/sp_16"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_lauguage_type"
+            android:layout_width="@dimen/dp_60"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="@dimen/sp_14"
+            android:layout_marginStart="@dimen/dp_8"
+            android:textColor="@color/text_gray"
+            tools:text="简体中文"/>
+    </LinearLayout>
+
+
+    <!--反馈和建议-->
+    <LinearLayout
+        android:id="@+id/ll_setting_feedback"
+        app:layout_constraintTop_toBottomOf="@+id/ll_lauguages"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_64"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/dp_32"
+        android:paddingEnd="@dimen/dp_32"
+        android:paddingTop="@dimen/dp_13"
+        android:paddingBottom="@dimen/dp_13"
+        android:background="@drawable/shape_bg_setting_item"
+        android:layout_marginTop="@dimen/dp_24"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="@dimen/dp_32"
+            android:layout_height="@dimen/dp_32"
+            android:src="@drawable/vector_ic_setting_feedback"/>
+
+        <TextView
+            android:id="@+id/tv_setting_feedback"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="反馈和建议"
+            android:layout_weight="1"
+            android:textColor="@color/black"
+            android:textSize="@dimen/sp_14"
+            android:layout_marginStart="@dimen/dp_14"
+            android:textStyle="bold"
+            android:fontFamily="@font/font_num"/>
+
+    </LinearLayout>
+
+
+  <TextView
+      android:id="@+id/tv_setting_version"
+      app:layout_constraintTop_toBottomOf="@+id/ll_setting_feedback"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="Version 0.0.1"
+      android:layout_marginStart="@dimen/dp_36"
+      android:textSize="@dimen/sp_18"
+      android:layout_marginTop="@dimen/dp_20"/>
+
+
+    <View
+        android:id="@+id/setting_bottom_space"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

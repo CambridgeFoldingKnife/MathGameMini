@@ -3,7 +3,6 @@ package com.drojian.mathgamemini.ui
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -24,7 +23,6 @@ import com.drojian.mathgamemini.entity.MistakeRecord
 import com.drojian.mathgamemini.service.MistakeQuestionService
 import com.drojian.mathgamemini.service.impl.MistakeQuestionServiceImpl
 import com.drojian.mathgamemini.util.ReviewQuestionCalculator
-import java.time.LocalDateTime
 
 const val applesMaxNum = 3 //全局常量最多一行 3 个苹果
 
@@ -94,11 +92,11 @@ class LevelActivity : BaseActivity() {
             return
         }
         val level = ChapterData.findLevelById(this, chapterId, levelId)
+
         if (level == null) {
             finish()
             return
         }
-        // 保存当前关卡
         currtenLevel = level
         // 保存当前章节，后面出题要用 operation 和 maxNumber
         currentChapter = chapter
@@ -135,17 +133,17 @@ class LevelActivity : BaseActivity() {
             ==============设置连胜 狗头动画
         * */
         //找到题目和键盘的布局
-        val playArea = findViewById<FrameLayout>(R.id.fl_play_area)
+        val area = findViewById<FrameLayout>(R.id.fl_play_area)
         //xml 布局转对象，comboCorrectView是整个罩子区域
         comboCorrectView = layoutInflater.inflate(
             R.layout.view_combo_correct,
-            playArea,
+            area,
             false
         )
         //绿色气泡位置
         comboCorrectText = comboCorrectView.findViewById(R.id.tv_combo_text)
         //连胜动画覆盖题目和键盘的位置
-        playArea.addView(
+        area.addView(
             comboCorrectView,
             FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
@@ -241,7 +239,7 @@ class LevelActivity : BaseActivity() {
             }
         }
 
-    }//  onCreate结束
+    }// ========================= onCreate结束================================
 
 
     /*
@@ -784,13 +782,19 @@ class LevelActivity : BaseActivity() {
         }
     }
 
-    //添加苹果图像逻辑 ？？？
+    //添加苹果图像逻辑
+    /*getDimensionPixelSize：换算成用户手机的当前像素值，不建议直接写 30dp
+
+
+    * */
     private fun addApple(parent: LinearLayout) {
         val image = ImageView(this)
         image.setImageResource(R.drawable.vector_ic_apple)
 
         val width = resources.getDimensionPixelSize(R.dimen.dp_30)
         val height = resources.getDimensionPixelSize(R.dimen.dp_34)
+        //子控件在父容器怎摆放问题必须和父容器布局一致：Linearlayout
+        //我的宽高多少啊，有没有边距啊
         val params = LinearLayout.LayoutParams(width, height)
         params.marginEnd = resources.getDimensionPixelSize(R.dimen.dp_2)
         image.layoutParams = params
@@ -876,12 +880,10 @@ class LevelActivity : BaseActivity() {
     }*/
 
 
+    //todo 多语言切换时候调用
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
 
-        outState.putInt("question_id", 100)
-
-        outState.putString("answer", "B")
     }
 
 }
