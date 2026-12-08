@@ -1,6 +1,9 @@
 package com.drojian.mathgamemini.ui
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -9,8 +12,10 @@ import androidx.core.content.edit
 import com.drojian.mathgamemini.R
 import com.drojian.mathgamemini.base.BaseActivity
 import com.drojian.mathgamemini.entity.AnswerDialog
+import com.drojian.mathgamemini.util.BgmManger
 
 class SettingActivity : BaseActivity() {
+    //这些设置一整行都可以点
     private lateinit var musicButton: LinearLayout
     private lateinit var reminderButton: LinearLayout
     private lateinit var lauguageButton: LinearLayout
@@ -18,6 +23,11 @@ class SettingActivity : BaseActivity() {
     private lateinit var soundSwitch: SwitchCompat
     private lateinit var languageType: TextView
     private lateinit var versionText: TextView
+
+
+    private lateinit var ivHome: ImageView
+    private lateinit var ivAchieve: ImageView
+    private lateinit var ivSetting: ImageView
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,6 +48,28 @@ class SettingActivity : BaseActivity() {
         languageType = findViewById(R.id.tv_lauguage_type)
         versionText = findViewById(R.id.tv_setting_version)
 
+        //拿到底部的三个图标
+        ivHome = findViewById(R.id.iv_home)
+        ivAchieve = findViewById(R.id.iv_achieve)
+        ivSetting = findViewById(R.id.iv_setting)
+
+        val home = findViewById<FrameLayout>(R.id.home)
+        val achieve = findViewById<FrameLayout>(R.id.achieve)
+        val setting = findViewById<FrameLayout>(R.id.setting)
+        updateTabState() //点击首页：首页图标亮，另外两个灰
+
+        home.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+        achieve.setOnClickListener {
+            Toast.makeText(this, R.string.tab_achieve_todo, Toast.LENGTH_SHORT).show()
+        }
+        setting.setOnClickListener {
+            //已经是设置页了，什么都不做
+        }
+
         //声音开关
         setupSound()  //设置声音开关
 
@@ -50,19 +82,28 @@ class SettingActivity : BaseActivity() {
 
     }
 
+    /*
+    * 设置底部三个按钮的选中状态：当前（设置）页亮，其它页灰
+    * */
+    private fun updateTabState() {
+        ivHome.setImageResource(R.drawable.vector_ic_tab_home_off)
+        ivAchieve.setImageResource(R.drawable.vector_ic_tab_target_off)
+        ivSetting.setImageResource(R.drawable.vector_ic_tab_setting_open)
+    }
+
     /*设置音乐开关
     * */
     private fun setupSound() {
-        val sp = getSharedPreferences("math_game", MODE_PRIVATE)
-        soundSwitch.isChecked = sp.getBoolean("sound_on", true)
+        //获取开关的初始状态
+        soundSwitch.isChecked = BgmManger.isSoundOn()
 
-        //匿名函数：_,isChecked参数列表：第一个我不用，不用就可以直接不写 用- 替代，第二个参数是 ischeck
-        //-> 函数体，参数到位了需要执行的代码
+        //PS：匿名函数：_,isChecked参数列表：第一个我不用，不用就可以直接不写 用 - 替代，第二个参数是 ischeck
+        // -> 函数体， 参数到位了需要执行的代码
+        //点击之后开关状态发生改变 持久化开关状态 并且开启或者暂停音乐
         soundSwitch.setOnCheckedChangeListener { _, isChecked ->
-            sp.edit {
-                putBoolean("sound_on", isChecked)
-            }
+            BgmManger.setSoundOn(this,isChecked)
         }
+        //整行点击点击之后
         musicButton.setOnClickListener {
             soundSwitch.isChecked = !soundSwitch.isChecked
         }
@@ -80,7 +121,7 @@ class SettingActivity : BaseActivity() {
 
     }
 
-    // 点击反馈
+    // todo点击反馈
     private fun setupFeedback() {
         feedbackButton.setOnClickListener {
             AnswerDialog(this).showFeedback { feedback ->

@@ -24,7 +24,6 @@
         android:textColor="@color/black"
         android:fontFamily="@font/font_num"
         app:layout_constraintTop_toBottomOf="@+id/setting_top_space"
-        app:layout_constraintTop_toTopOf="parent"
         android:gravity="center|start"/>
 
 
@@ -205,11 +204,80 @@
       android:layout_marginTop="@dimen/dp_20"/>
 
 
+    <!-- 底部 按键-->
+    <LinearLayout
+        android:id="@+id/ll_setting_bottom"
+        app:layout_constraintBottom_toTopOf="@+id/setting_bottom_space"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_68"
+        android:background="@color/white"
+        android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/home"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@color/white">
+
+        <ImageView
+            android:id="@+id/iv_home"
+            android:layout_width="@dimen/dp_36"
+            android:layout_height="@dimen/dp_36"
+            android:layout_gravity="center"
+            android:contentDescription="@string/tab_home"
+            app:srcCompat ="@drawable/vector_ic_tab_home_open"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/achieve"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@color/white">
+
+        <ImageView
+            android:id="@+id/iv_achieve"
+            android:layout_width="@dimen/dp_36"
+            android:layout_height="@dimen/dp_36"
+            android:layout_gravity="center"
+            android:contentDescription="@string/tab_achieve"
+            app:srcCompat = "@drawable/vector_ic_tab_target_off"/>
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/setting"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@color/white">
+
+        <ImageView
+            android:id="@+id/iv_setting"
+            android:layout_width="@dimen/dp_36"
+            android:layout_height="@dimen/dp_36"
+            android:layout_gravity="center"
+            android:contentDescription="@string/tab_setting"
+            app:srcCompat = "@drawable/vector_ic_tab_setting_off"/>
+    </FrameLayout>
+
+
+</LinearLayout>
+
+
+
+
+<!--    底部占位-->
     <View
         android:id="@+id/setting_bottom_space"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"/>
+
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

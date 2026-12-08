@@ -165,6 +165,7 @@
             android:background="@color/white">
 
             <ImageView
+                android:id="@+id/iv_setting"
                 android:layout_width="@dimen/dp_36"
                 android:layout_height="@dimen/dp_36"
                 android:layout_gravity="center"

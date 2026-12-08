@@ -7,11 +7,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.drojian.mathgamemini.util.BgmManger
 
 abstract class BaseActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge() //默认应用可以延伸整个屏幕。这就可能导致导航栏被控件给遮挡。
+        BgmManger.init(this)
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+        BgmManger.play()
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+        BgmManger.pause()
     }
 
     //

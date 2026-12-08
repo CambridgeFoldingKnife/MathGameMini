@@ -15,12 +15,17 @@ import com.drojian.mathgamemini.entity.ChapterData
 import com.drojian.mathgamemini.entity.Level
 import com.drojian.mathgamemini.R
 import com.drojian.mathgamemini.base.BaseActivity
-import com.drojian.mathgamemini.entity.Chapter
 
-
+/*
+*
+* */
 class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
     private lateinit var crownText: TextView
     private lateinit var heartText: TextView
+
+    private lateinit var ivHome: ImageView
+    private lateinit var ivAchieve: ImageView
+    private lateinit var ivSetting: ImageView
     private var heartCount = 5
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,13 +33,18 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
         setContentView(R.layout.activity_main)
 
         applySystemBarPadding(
-            findViewById<View>(R.id.top_space),
-            findViewById<View>(R.id.bottom_space)
+            findViewById(R.id.top_space),
+            findViewById(R.id.bottom_space)
         )
 
         crownText = findViewById(R.id.tv_crown_num)
         heartText = findViewById(R.id.tv_heart_num)
 
+        //拿到底部的三个图标
+        ivHome = findViewById(R.id.iv_home)
+        ivAchieve = findViewById(R.id.iv_achieve)
+        ivSetting = findViewById(R.id.iv_setting)
+        updateTabState() //点击首页：首页图标亮，另外两个灰
 
         val home = findViewById<FrameLayout>(R.id.home)
         val achieve = findViewById<FrameLayout>(R.id.achieve)
@@ -52,10 +62,20 @@ class MainActivity : BaseActivity(), LevelAdapter.OnLevelClick {
         }
 
         setting.setOnClickListener {
-           val intent = Intent(this, SettingActivity::class.java)
+            val intent = Intent(this, SettingActivity::class.java)
             startActivity(intent)
+            finish()
         }
 
+    }
+
+    /*
+ * 底部三个按钮的选中状态：当前页亮，其它页灰
+ * */
+    private fun updateTabState() {
+        ivHome.setImageResource(R.drawable.vector_ic_tab_home_open)
+        ivAchieve.setImageResource(R.drawable.vector_ic_tab_target_off)
+        ivSetting.setImageResource(R.drawable.vector_ic_tab_setting_off)
     }
 
     /*=====================根据章节来加载每一章的题目========================。
