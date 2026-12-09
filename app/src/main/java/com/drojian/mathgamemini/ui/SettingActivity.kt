@@ -1,5 +1,6 @@
 package com.drojian.mathgamemini.ui
 
+import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
 import android.widget.FrameLayout
@@ -7,8 +8,11 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.edit
+import androidx.core.os.LocaleListCompat
 import com.drojian.mathgamemini.R
 import com.drojian.mathgamemini.base.BaseActivity
 import com.drojian.mathgamemini.entity.AnswerDialog
@@ -101,7 +105,7 @@ class SettingActivity : BaseActivity() {
         // -> 函数体， 参数到位了需要执行的代码
         //点击之后开关状态发生改变 持久化开关状态 并且开启或者暂停音乐
         soundSwitch.setOnCheckedChangeListener { _, isChecked ->
-            BgmManger.setSoundOn(this,isChecked)
+            BgmManger.setSoundOn(this, isChecked)
         }
         //整行点击点击之后
         musicButton.setOnClickListener {
@@ -114,12 +118,38 @@ class SettingActivity : BaseActivity() {
     /*todo设置多语言
     * */
     private fun setupLanguage() {
-        languageType.text = "简体中文"
+        val names = arrayOf("简体中文", "English") //给用户 看
+        val tags = arrayOf("zh", "en")           //给系统看
+        var checked = 0
+        if (AppCompatDelegate.getApplicationLocales().toLanguageTags() == "en") {
+            checked = 1
+        }
+        languageType.text = names[checked]
+
+        //点击之后显示弹窗 用户选择切换语言
         lauguageButton.setOnClickListener {
-            Toast.makeText(this, "多语言语言功能待开发", Toast.LENGTH_SHORT).show()
+            var dialog: AlertDialog? = null
+            dialog = AlertDialog.Builder(this)
+                .setTitle(R.string.setting_language)
+                .setSingleChoiceItems(names, checked) { _, which ->
+                    checked = which
+                    languageType.text = names[which]
+
+                    //切换语言
+                    val localeList = LocaleListCompat.forLanguageTags(tags[which])
+                    AppCompatDelegate.setApplicationLocales(localeList)
+
+                    dialog?.dismiss()
+
+                }
+                .create()
+
+            dialog?.show()
         }
 
+
     }
+
 
     // todo点击反馈
     private fun setupFeedback() {

@@ -42,7 +42,7 @@
 
 
 
-<!--  答题页面：键盘 题目-->
+<!--答题页面：键盘 题目-->
     <string name="level_progress">第 %1$d/%2$d 题</string>
     <string name="heart_format">❤ %1$d</string>
     <string name="key_clear">清空</string>
@@ -57,6 +57,55 @@
 
     <string name="review">复习</string>
 
+    <!--通用按钮 -->
+    <string name="common_cancel">取消</string>
+    <string name="common_submit">提交</string>
+    <string name="common_continue">继续</string>
+    <string name="common_done">完成</string>
+    <string name="common_feedback">反馈</string>
 
+
+
+    <!--设置页 -->
+    <string name="setting_sound">音效</string>
+    <string name="setting_reminder">提醒</string>
+    <string name="setting_language">语言选项</string>
+    <string name="setting_feedback">反馈和建议</string>
+
+
+
+    <!-- 放弃本关弹窗 =====-->
+    <string name="quit_title">真的要放弃了吗？</string>
+    <string name="quit_give_up">放弃</string>
+    <string name="quit_resume">恢复游戏</string>
+
+
+
+    <!--  为什么放弃弹窗 ===-->
+    <string name="why_quit_title">为什么放弃了？</string>
+    <string name="why_quit_hard">太难了</string>
+    <string name="why_quit_easy">太简单了</string>
+    <string name="why_quit_later">稍后再做</string>
+
+
+    <!--鼓励弹窗-->
+    <string name="answer_err_title">失误一次，没什么大不了！</string>
+    <string name="answer_err_message">别着急，再想一想，你一定可以的。</string>
+
+
+    <string name="wrong_tips">唉呀，答错了。</string>
+
+    <!--没爱心了弹窗 -->
+    <string name="no_heart_title">你没有 ❤ 了</string>
+    <string name="no_heart_add">+1 颗爱心</string>
+    <string name="no_heart_thanks">不了，谢谢</string>
+
+
+
+    <string name="result_encourage">继续加油 ！你每天都在进步 ！</string>
+    <string name="result_next">下一个游戏</string>
+
+    <string name="review_page_title">练习</string>
+    <string name="review_page_tip">答对 6 个问题就可以获得爱心啦。</string>
 
 </resources>

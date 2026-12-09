@@ -13,7 +13,7 @@
     android:paddingTop="@dimen/dp_8"
     android:paddingEnd="@dimen/dp_24"
     android:paddingBottom="@dimen/dp_8"
-    android:text="唉呀，答错了。"
+    android:text="@string/wrong_tips"
     android:textColor="@color/white"
     android:textSize="@dimen/sp_16"
     android:textStyle="bold" />

@@ -39,7 +39,7 @@
            android:layout_height="wrap_content"
            android:textStyle="bold"
            android:textColor="@color/black"
-           android:text="完成"
+           android:text="@string/common_done"
            android:textSize="@dimen/sp_32"
            android:fontFamily="@font/font_num"/>
 
@@ -48,7 +48,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="@dimen/sp_16"
-            android:text="继续加油 ！你每天都在进步 ！"
+            android:text="@string/result_encourage"
             android:textStyle="bold"
             android:textColor="#ff86909A"/>
 
@@ -72,7 +72,7 @@
                 android:layout_marginStart="@dimen/dp_24"
                 android:layout_marginEnd="@dimen/dp_24"
                 android:background="@drawable/bg_next_level"
-                android:text="下一个游戏"
+                android:text="@string/result_next"
                 android:textColor="@color/white"
                 android:textStyle="bold"
                 android:textSize="@dimen/sp_20"
@@ -86,7 +86,7 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="@dimen/dp_24"
                 android:background="@drawable/bg_key_ok"
-                android:text="完成"
+                android:text="@string/common_done"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sp_20"
                 android:textStyle="bold"

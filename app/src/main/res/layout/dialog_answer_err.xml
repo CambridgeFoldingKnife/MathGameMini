@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="失误一次，没什么大不了！"
+            android:text="@string/answer_err_title"
             android:textColor="@color/black"
             android:textSize="@dimen/sp_20"
             android:textStyle="bold" />
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_12"
             android:gravity="center"
-            android:text="别着急，再想一想，你一定可以的。"
+            android:text="@string/answer_err_message"
             android:textColor="@color/text_gray"
             android:textSize="@dimen/sp_16"
             android:textStyle="bold" />
@@ -64,7 +64,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="继续"
+            android:text="@string/common_continue"
             android:textColor="@color/white"
             android:textSize="@dimen/sp_26"
             android:textStyle="bold" />

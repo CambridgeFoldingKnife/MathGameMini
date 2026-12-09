@@ -48,8 +48,8 @@ abstract class BaseActivity : AppCompatActivity() {
             /*   手机系统会返回
             bars.top    80                      踩坑大 bug：！！！！
             bars.bottom  0    全面屏手机 底部导航栏高度是 0 ，在约束布局中直接就等于 match——parent 了直接撑满屏幕 白屏
-            bars.left     0
-            bars.right     0
+            bars.left    0
+            bars.right    0
             * */
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             var topHeight = bars.top

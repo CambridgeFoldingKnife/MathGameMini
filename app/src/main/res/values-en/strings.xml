@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">MathGame</string>
+    <string name="launch_slogan">Free math learning, forever free</string>
+    <string name="launch_start">Start</string>
+    <string name="title_name">Math Game</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_achieve">Achievements</string>
+    <string name="tab_setting">Settings</string>
+
+    <!--通用按钮 -->
+    <string name="common_cancel">Cancel</string>
+    <string name="common_submit">Submit</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_done">Done</string>
+    <string name="common_feedback">Feedback</string>
+
+    <!--设置页 -->
+    <string name="setting_sound">Sound</string>
+    <string name="setting_reminder">Reminder</string>
+    <string name="setting_language">Language</string>
+    <string name="setting_feedback">Feedback and suggestions</string>
+
+</resources>

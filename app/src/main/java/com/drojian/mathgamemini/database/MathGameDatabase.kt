@@ -43,4 +43,6 @@ abstract class MathGameDatabase : RoomDatabase() {
             return database!!//非空断言表示数据库示例一定创建
         }
     }
+
+
 }
