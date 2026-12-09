@@ -23,4 +23,105 @@
     <string name="setting_language">Language</string>
     <string name="setting_feedback">Feedback and suggestions</string>
 
+
+
+    <!--Toast 提示 -->
+    <string name="toast_finish_previous_chapter">Finish the previous chapter first</string>
+    <string name="toast_feedback_thanks">Thanks for your feedback</string>
+    <string name="toast_feedback_submitted">Thanks, your feedback has been submitted</string>
+    <string name="toast_feedback_submitted_2">Thanks, your feedback has been submitted.</string>
+    <string name="toast_reminder_todo">Reminder is not available yet</string>
+    <string name="toast_hint_todo">Hint is not available yet!</string>
+    <string name="toast_click_continue">Please tap Continue in the dialog</string>
+    <string name="toast_input_answer">Please enter your answer</string>
+    <string name="toast_max_length">Up to %1$d digits</string>
+    <string name="toast_review_done">Review finished, %1$d correct</string>
+
+    <!--连对动画文字 -->
+    <string name="combo_title">Awesome!\n %1$d correct in a row !</string>
+
+    <!--代码里拼的弹窗文字 -->
+    <string name="dialog_first_wrong_title">One mistake is no big deal</string>
+    <string name="dialog_first_wrong_message">You need [heart] to start the game. If you run out, practice your weak points to earn hearts.</string>
+    <string name="dialog_correct_answer_title">Correct answer</string>
+    <string name="dialog_no_heart_text">You have no [heart] left</string>
+    <string name="dialog_no_heart_fallback">You have no hearts left</string>
+
+    <!--复用的四条，英文版也要补，否则切英文时这几处还是中文 -->
+    <string name="key_skip">Skip</string>
+    <string name="why_quit_hard">Too hard</string>
+    <string name="why_quit_easy">Too easy</string>
+    <string name="why_quit_later">Do it later</string>
+
+    <!--章节标题 -->
+    <string name="class_title1">Addition within 5</string>
+    <string name="class_title2">Subtraction within 5</string>
+
+    <!--关卡名字 -->
+    <string name="level_add_1">Addition I</string>
+    <string name="level_add_2">Addition II</string>
+    <string name="level_add_3">Addition III</string>
+    <string name="level_equal_5_1">Equals Five I</string>
+    <string name="level_equal_5_2">Equals Five II</string>
+    <string name="level_add_review">Review</string>
+
+    <string name="level_sub_1">Subtraction I</string>
+    <string name="level_sub_2">Subtraction II</string>
+    <string name="level_sub_3">Subtraction III</string>
+    <string name="level_sub_4">Subtraction IV</string>
+    <string name="level_sub_review">Review</string>
+
+    <!--关卡提示 -->
+    <string name="level_locked_tip">Finish the previous level first</string>
+    <string name="level_open_tip">Enter level %1$d</string>
+
+    <!--答题页：键盘 题目 -->
+    <string name="level_progress">Question %1$d/%2$d</string>
+    <string name="close">Close</string>
+    <string name="key_clear">Clear</string>
+    <string name="key_ok">OK</string>
+    <string name="key_check">Check</string>
+    <string name="key_hint">Hint</string>
+    <string name="key_delete">Delete</string>
+
+    <!--通用 -->
+    <string name="review">Review</string>
+    <string name="tab_class">Courses</string>
+    <string name="tab_achieve_todo">Achievements page comes in the next version</string>
+    <string name="tab_setting_todo">Settings page comes in the next version</string>
+
+    <!--放弃本关弹窗 -->
+    <string name="quit_title">Really want to give up?</string>
+    <string name="quit_give_up">Give up</string>
+    <string name="quit_resume">Resume game</string>
+
+    <!--为什么放弃弹窗 -->
+    <string name="why_quit_title">Why did you give up?</string>
+
+    <!--鼓励弹窗 -->
+    <string name="answer_err_title">One mistake is no big deal!</string>
+    <string name="answer_err_message">Take your time and think again, you can do it.</string>
+
+    <string name="wrong_tips">Oops, wrong answer.</string>
+
+    <!--没爱心了弹窗 -->
+    <string name="no_heart_title">You have no ❤ left</string>
+    <string name="no_heart_add">+1 heart</string>
+    <string name="no_heart_thanks">No, thanks</string>
+
+    <!--结果页 -->
+    <string name="result_encourage">Keep going ! You get better every day !</string>
+    <string name="result_next">Next game</string>
+
+    <!--复习入口页 -->
+    <string name="review_page_title">Practice</string>
+    <string name="review_page_tip">Answer 6 questions correctly to earn a heart.</string>
+
+
+    <string name="toast_review_success">Review finished, %1$d correct, heart +1</string>
+    <string name="toast_review_fail">Review finished, %1$d correct. Get 6 correct to earn a heart</string>
+
+
+    <string name="add_heart_title">Awesome, you got a heart</string>
+    <string name="add_heart_message">3 correct, heart +1</string>
 </resources>

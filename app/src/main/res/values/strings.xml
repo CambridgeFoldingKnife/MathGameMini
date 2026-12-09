@@ -17,7 +17,7 @@
     <string name="tab_setting_todo">设置页下一版再做</string>
 
 
-<!--   ============== 关卡名字=====================-->
+<!--关卡名字=====================-->
     <string name="level_locked_tip">先完成上一关</string>
     <string name="level_open_tip">进入第 %1$d 关</string>
 
@@ -44,7 +44,7 @@
 
 <!--答题页面：键盘 题目-->
     <string name="level_progress">第 %1$d/%2$d 题</string>
-    <string name="heart_format">❤ %1$d</string>
+    <string name="heart_format">%1$d</string>
     <string name="key_clear">清空</string>
     <string name="key_ok">确定</string>
     <string name="close">关闭</string>
@@ -73,20 +73,18 @@
     <string name="setting_feedback">反馈和建议</string>
 
 
-
-    <!-- 放弃本关弹窗 =====-->
+<!-- 放弃本关弹窗 =====-->
     <string name="quit_title">真的要放弃了吗？</string>
     <string name="quit_give_up">放弃</string>
     <string name="quit_resume">恢复游戏</string>
 
 
 
-    <!--  为什么放弃弹窗 ===-->
+    <!--为什么放弃弹窗 ===-->
     <string name="why_quit_title">为什么放弃了？</string>
     <string name="why_quit_hard">太难了</string>
     <string name="why_quit_easy">太简单了</string>
     <string name="why_quit_later">稍后再做</string>
-
 
     <!--鼓励弹窗-->
     <string name="answer_err_title">失误一次，没什么大不了！</string>
@@ -95,7 +93,7 @@
 
     <string name="wrong_tips">唉呀，答错了。</string>
 
-    <!--没爱心了弹窗 -->
+<!--没爱心了弹窗 -->
     <string name="no_heart_title">你没有 ❤ 了</string>
     <string name="no_heart_add">+1 颗爱心</string>
     <string name="no_heart_thanks">不了，谢谢</string>
@@ -107,5 +105,41 @@
 
     <string name="review_page_title">练习</string>
     <string name="review_page_tip">答对 6 个问题就可以获得爱心啦。</string>
+
+
+
+
+<!--Toast 提示-->
+    <string name="toast_finish_previous_chapter">先完成上一章</string>
+    <string name="toast_feedback_thanks">感谢您的反馈</string>
+    <string name="toast_feedback_submitted">感谢您，反馈已提交</string>
+    <string name="toast_feedback_submitted_2">感谢您，您的反馈已提交。</string>
+    <string name="toast_reminder_todo">提醒功能待开发</string>
+    <string name="toast_hint_todo">提示功能待开发！</string>
+    <string name="toast_click_continue">请点击弹窗里的继续</string>
+    <string name="toast_input_answer">请输入您的答案</string>
+    <string name="toast_max_length">最多输入：%1$d位数字</string>
+    <string name="toast_review_done">复习完成，答对 %1$d 道</string>
+
+
+<!--连对动画中涉及的文字-->
+    <string name="combo_title">太棒了！\n 连续答对 %1$d道题 ！</string>
+
+
+
+
+<!--代码里拼的弹窗文字-->
+    <string name="dialog_first_wrong_title">失误一次没什么大不了的</string>
+    <string name="dialog_first_wrong_message">必须有 [heart] 才能开始游戏。如果用完了，可以通过练习你的薄弱环节来赚取爱心。</string>
+    <string name="dialog_correct_answer_title">正确答案</string>
+    <string name="dialog_no_heart_text">你没有[heart]了</string>
+    <string name="dialog_no_heart_fallback">你没有爱心了</string>
+
+
+    <string name="toast_review_success">复习完成，答对 %1$d 道，爱心 +1</string>
+    <string name="toast_review_fail">复习完成，答对 %1$d 道，答对 6 道才能拿爱心</string>
+
+    <string name="add_heart_title">太棒了，获得一颗爱心</string>
+    <string name="add_heart_message">答对 3 道题，爱心 +1</string>
 
 </resources>

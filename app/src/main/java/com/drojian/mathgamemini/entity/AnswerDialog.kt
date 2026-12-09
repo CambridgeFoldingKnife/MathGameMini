@@ -25,7 +25,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 //=============================弹窗类
 class AnswerDialog(private val activity: Activity) {
 
-    private val title = "失误一次没什么大不了的"
+    private val title = activity.getString(R.string.dialog_first_wrong_title)
     //第一次答错
     fun showFirstWrong() {
         showFeedback(
@@ -39,7 +39,7 @@ class AnswerDialog(private val activity: Activity) {
 * */
     private fun getFirstWrongMessage(): CharSequence {
         // 生成第一次做错的弹窗文字，把 [heart] 换成爱心图片
-        val message = "必须有 [heart] 才能开始游戏。如果用完了，可以通过练习你的薄弱环节来赚取爱心。"
+        val message = activity.getString(R.string.dialog_first_wrong_message)
         val showText = SpannableString(message)
     //找到这个占位符的位置。
     val heartIndex = message.indexOf("[heart]")
@@ -72,7 +72,7 @@ class AnswerDialog(private val activity: Activity) {
     // 第二次做错：显示正确答案
     fun showCorrectAnswer(answer: Int, onContinue: () -> Unit) {
         showFeedback(
-            title = "正确答案",
+            title = activity.getString(R.string.dialog_correct_answer_title),
             answer = answer.toString(),
             message ="",
             onContinue = onContinue
@@ -194,7 +194,7 @@ fun showNoHeart(onReview:() -> Unit,onClose:()-> Unit){
 
 //处理弹窗中 文字中的爱心图片 加载那个文本框中
 private fun getNoHeartTitle(): CharSequence {
-    val text = "你没有[heart]了"
+    val text = activity.getString(R.string.dialog_no_heart_text)
     val showText = SpannableString(text)
 
     val heartPostioin = text.indexOf("[heart]")
@@ -204,7 +204,7 @@ private fun getNoHeartTitle(): CharSequence {
     val heartimage = ContextCompat.getDrawable(
         activity,
         R.drawable.vector_ic_heart_available
-    ) ?: return "你没有爱心了"
+    ) ?: return activity.getString(R.string.dialog_no_heart_fallback)
      //设置爱心大小
     val heartPx = activity.resources.getDimensionPixelSize(R.dimen.dp_24)
     heartimage.setBounds(0,0,heartPx,heartPx)
@@ -379,17 +379,17 @@ fun showQuit(onGiveUp:()-> Unit,onContinue: () -> Unit,onFeedBack:()-> Unit){
 
         hard?.setOnClickListener {
             dialog.dismiss()
-            onReason("太难了")
+            onReason(activity.getString(R.string.why_quit_hard))
         }
 
         easy?.setOnClickListener {
             dialog.dismiss()
-            onReason("太简单了")
+            onReason(activity.getString(R.string.why_quit_easy))
         }
 
         later?.setOnClickListener {
             dialog.dismiss()
-            onReason("稍后再做")
+            onReason(activity.getString(R.string.why_quit_later))
         }
 
         feedback?.setOnClickListener {
@@ -417,6 +417,51 @@ fun showQuit(onGiveUp:()-> Unit,onContinue: () -> Unit,onFeedBack:()-> Unit){
     }
 
 
+    fun showAddHeart(onContinue: () -> Unit){
+        val bottomSheetDialog = BottomSheetDialog(activity)
+        bottomSheetDialog.setContentView(R.layout.dialog_answer_err)
+        bottomSheetDialog.window?.setDimAmount(0.35f)
+
+
+        val titleText = bottomSheetDialog.findViewById<TextView>(R.id.tv_feedback_title)
+        val messageText = bottomSheetDialog.findViewById<TextView>(R.id.tv_feedback_msg)
+        val answerText = bottomSheetDialog.findViewById<TextView>(R.id.tv_feedback_answer)
+        val okButton = bottomSheetDialog.findViewById<TextView>(R.id.tv_feedback_ok)
+
+
+        titleText?.text = activity.getString(R.string.add_heart_title)//太棒了，获得一颗爱心
+        messageText?.text = activity.getString(R.string.add_heart_message)//答对 3 道题，爱心 +1
+        answerText?.visibility = View.GONE
+
+        okButton?.setOnClickListener {
+            bottomSheetDialog.dismiss()
+            onContinue()
+        }
+
+        /*等弹窗显示时候在执行
+        * */
+        bottomSheetDialog.setOnShowListener {
+            //修改BottomSheetDialog中系统自带的：design_bottom_sheet（壳里的白色容器）
+            val bottomSheet = bottomSheetDialog.findViewById<View>(
+                com.google.android.material.R.id.design_bottom_sheet
+            )
+
+            bottomSheet?.let { sheet ->
+                sheet.setBackgroundColor(Color.TRANSPARENT)
+
+                sheet.layoutParams = sheet.layoutParams.apply {
+                    height = ViewGroup.LayoutParams.WRAP_CONTENT
+                }
+
+                val behavior = BottomSheetBehavior.from(sheet) //该弹窗的行为控制器
+                behavior.skipCollapsed = true                //跳过"半开"状态
+                behavior.state = BottomSheetBehavior.STATE_EXPANDED //直接展开
+                behavior.isHideable = false                        //不许往下滑关掉
+            }
+        }
+
+        bottomSheetDialog.show()
+    }
 
 
 

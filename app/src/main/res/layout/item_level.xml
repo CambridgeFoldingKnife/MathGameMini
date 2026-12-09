@@ -68,7 +68,9 @@
         android:layout_marginTop="@dimen/dp_8"
         android:textColor="@color/text_dark"
         android:textSize="@dimen/sp_14"
-        tools:text="加法 I"/>
+        tools:text="加法 I"
+        android:fontFamily="@font/font_english"
+        android:textStyle="bold"/>
 
 
 

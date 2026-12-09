@@ -6,7 +6,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_wrong_tip"
-    android:fontFamily="@font/font_num"
+    android:fontFamily="@font/font_english"
     android:gravity="center"
     android:includeFontPadding="false"
     android:paddingStart="@dimen/dp_24"

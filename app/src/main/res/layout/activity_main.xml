@@ -16,108 +16,14 @@
         android:layout_height="0dp"
         android:background="@color/white"/>
 
-    <!-- 顶部栏 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/dp_64"
-        android:background="@color/white"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/dp_16"
-        android:paddingEnd="@dimen/dp_16">
-
-        <TextView
-            android:id="@+id/tv_game_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/title_name"
-            android:textColor="@color/black"
-            android:textSize="@dimen/sp_20"
-            android:textStyle="bold" />
-
-        <ImageView
-            android:layout_width="@dimen/dp_24"
-            android:layout_height="@dimen/dp_24"
-            android:contentDescription="@null"
-            app:srcCompat="@drawable/vector_ic_crown" />
-
-        <TextView
-            android:id="@+id/tv_crown_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/dp_8"
-            android:text="@string/huagguan_start"
-            android:textColor="@color/huangguan_gold"
-            android:textSize="@dimen/sp_16"
-            android:textStyle="bold" />
-
-        <ImageView
-            android:layout_width="@dimen/dp_24"
-            android:layout_height="@dimen/dp_24"
-            android:layout_marginStart="@dimen/dp_16"
-            android:contentDescription="@null"
-            app:srcCompat="@drawable/vector_ic_heart_available" />
-
-        <TextView
-            android:id="@+id/tv_heart_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/dp_8"
-            android:text="@string/heart_start"
-            android:textColor="@color/heart_red"
-            android:textSize="@dimen/sp_16"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-<!--灰色分割线-->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/divider" />
-
-
-
-
-    <!--中间关卡部分-->
+    <!-- Fragment 容器：三个 Fragment 都装在这里 -->
     <FrameLayout
+        android:id="@+id/fl_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginStart="@dimen/dp_8"
-        android:layout_marginEnd="@dimen/dp_8"
-        android:layout_marginTop="@dimen/dp_4"
-        android:clipChildren="true">
+        android:layout_weight="1" />
 
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/sv_chapters"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:overScrollMode="never"
-            android:scrollbars="none"
-            android:clipToPadding="false"
-            android:paddingEnd="@dimen/dp_8"
-            android:paddingStart="@dimen/dp_8"
-            android:paddingTop="@dimen/dp_16"
-            android:paddingBottom="@dimen/dp_16">
-
-<!--          章节容器-->
-
-            <LinearLayout
-                android:id="@+id/ll_chapters"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-
-        </androidx.core.widget.NestedScrollView>
-
-    </FrameLayout>
-
-
-
-
-
-    <!-- 底部 按键-->
+    <!-- 底部按键   全项目只写这一份-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_68"

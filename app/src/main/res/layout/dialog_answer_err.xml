@@ -26,6 +26,7 @@
             android:text="@string/answer_err_title"
             android:textColor="@color/black"
             android:textSize="@dimen/sp_20"
+            android:fontFamily="@font/font_english"
             android:textStyle="bold" />
 
         <TextView
@@ -37,6 +38,7 @@
             android:text="@string/answer_err_message"
             android:textColor="@color/text_gray"
             android:textSize="@dimen/sp_16"
+            android:fontFamily="@font/font_english"
             android:textStyle="bold" />
 
         <!--    答案区-->
@@ -67,6 +69,7 @@
             android:text="@string/common_continue"
             android:textColor="@color/white"
             android:textSize="@dimen/sp_26"
+            android:fontFamily="@font/font_english"
             android:textStyle="bold" />
     </LinearLayout>
 

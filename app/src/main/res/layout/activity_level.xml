@@ -44,14 +44,22 @@
     android:layout_marginStart="@dimen/dp_8"
     android:layout_marginEnd="@dimen/dp_8"/>
 <!--爱心-->
+    <ImageView
+        android:layout_width="@dimen/dp_24"
+        android:layout_height="@dimen/dp_24"
+        android:contentDescription="@null"
+        app:srcCompat="@drawable/vector_ic_heart_available" />
+
     <TextView
         android:id="@+id/tv_heart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dp_8"
         android:textColor="@color/heart_red"
         android:textSize="@dimen/sp_16"
         android:textStyle="bold"
-        tools:text="❤ 5"/>
+        android:fontFamily="@font/font_num"
+        tools:text="5"/>
 <!--小旗子-->
         <TextView
             android:id="@+id/tv_flag"
@@ -343,6 +351,7 @@
                     android:textColor="@color/black"
                     android:textSize="@dimen/sp_20"
                     android:textStyle="bold"
+                    android:fontFamily="@font/font_english"
                     android:visibility="invisible" />
 
                 <TextView
@@ -358,6 +367,7 @@
                     android:text="@string/key_check"
                     android:textColor="@color/white"
                     android:textStyle="bold"
+                    android:fontFamily="@font/font_english"
                     android:visibility="invisible" />
 
             </LinearLayout><!--跳过/检查那一行结束-->

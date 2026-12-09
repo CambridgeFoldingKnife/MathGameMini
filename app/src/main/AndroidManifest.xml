@@ -42,11 +42,6 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
-        <activity
-            android:name=".ui.SettingActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
         <!--用户存储用户选择的语言用的-->
         <!--不加的后果：Android 12 及以下手机杀掉 App 再打开，语言会还原成中文。 -->
         <service

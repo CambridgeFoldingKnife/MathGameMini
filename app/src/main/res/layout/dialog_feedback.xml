@@ -32,6 +32,7 @@
         app:layout_constraintBottom_toTopOf="@id/view_feedback_line"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        android:fontFamily="@font/font_english"
         app:layout_constraintTop_toTopOf="parent" />
 
 <!--绿分割线 -->
@@ -67,7 +68,7 @@
             android:textColor="@color/level_green"
             android:textSize="@dimen/sp_18"
             android:textStyle="bold"
-            android:fontFamily="@font/font_num"
+            android:fontFamily="@font/font_english"
             android:clickable="true"
             android:focusable="true"/>
 
@@ -85,7 +86,7 @@
             android:textColor="@color/level_green"
             android:textSize="@dimen/sp_18"
             android:textStyle="bold"
-            android:fontFamily="@font/font_num"
+            android:fontFamily="@font/font_english"
             android:clickable="true"
             android:focusable="true"/>
     </LinearLayout>

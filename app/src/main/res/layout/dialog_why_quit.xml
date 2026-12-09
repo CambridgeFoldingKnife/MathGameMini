@@ -29,6 +29,7 @@
             android:text="@string/why_quit_title"
             android:textColor="@color/black"
             android:textSize="@dimen/sp_24"
+            android:fontFamily="@font/font_english"
             android:textStyle="bold" />
 
         <TextView
@@ -45,6 +46,7 @@
             android:layout_marginTop="@dimen/dp_16"
             android:textStyle="bold"
             android:clickable="true"
+            android:fontFamily="@font/font_english"
             android:focusable="true"/>
 
         <TextView
@@ -61,6 +63,7 @@
             android:layout_marginTop="@dimen/dp_8"
             android:textStyle="bold"
             android:clickable="true"
+            android:fontFamily="@font/font_english"
             android:focusable="true"/>
 
         <TextView
@@ -77,6 +80,7 @@
             android:layout_marginTop="@dimen/dp_8"
             android:textStyle="bold"
             android:clickable="true"
+            android:fontFamily="@font/font_english"
             android:focusable="true"/>
 
         <TextView
@@ -88,7 +92,7 @@
             android:layout_marginTop="@dimen/dp_24"
             android:textStyle="bold"
             android:textColor="@color/black"
-            android:fontFamily="@font/font_num"
+            android:fontFamily="@font/font_english"
             android:clickable="true"
             android:focusable="true"/>
         <View

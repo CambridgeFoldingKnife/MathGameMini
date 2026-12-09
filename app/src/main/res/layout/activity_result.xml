@@ -41,7 +41,7 @@
            android:textColor="@color/black"
            android:text="@string/common_done"
            android:textSize="@dimen/sp_32"
-           android:fontFamily="@font/font_num"/>
+           android:fontFamily="@font/font_english"/>
 
         <TextView
             android:id="@+id/tv_jiayou"
@@ -50,6 +50,7 @@
             android:textSize="@dimen/sp_16"
             android:text="@string/result_encourage"
             android:textStyle="bold"
+            android:fontFamily="@font/font_english"
             android:textColor="#ff86909A"/>
 
         <!-- 把按钮推到下方 -->
@@ -76,7 +77,7 @@
                 android:textColor="@color/white"
                 android:textStyle="bold"
                 android:textSize="@dimen/sp_20"
-                android:fontFamily="@font/font_num"
+                android:fontFamily="@font/font_english"
                 android:gravity="center"/>
 
             <TextView
@@ -90,7 +91,7 @@
                 android:textColor="@color/white"
                 android:textSize="@dimen/sp_20"
                 android:textStyle="bold"
-                android:fontFamily="@font/font_num"
+                android:fontFamily="@font/font_english"
                 android:gravity="center"/>
 
 

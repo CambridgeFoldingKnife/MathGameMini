@@ -37,6 +37,7 @@
         app:layout_constraintTop_toBottomOf="@+id/iv_review_pencile"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        android:fontFamily="@font/font_english"
         android:layout_marginTop="@dimen/dp_30"/>
 
     <TextView
@@ -50,6 +51,7 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_review_test"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        android:fontFamily="@font/font_english"
         android:layout_marginTop="@dimen/dp_8"/>
 
     <TextView
@@ -69,7 +71,7 @@
         android:gravity="center"
         android:textColor="@color/white"
         android:textSize="@dimen/sp_20"
-        android:fontFamily="@font/font_num"
+        android:fontFamily="@font/font_english"
         android:textStyle="bold"
         android:clickable="true"
         android:focusable="true"/>
@@ -87,7 +89,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:gravity="center"
         android:textSize="@dimen/sp_20"
-        android:fontFamily="@font/font_num"
+        android:fontFamily="@font/font_english"
         android:textStyle="bold"
         android:textColor="@color/text_gray"
         android:layout_marginTop="@dimen/dp_8"
